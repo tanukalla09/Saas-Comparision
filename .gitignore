@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Data files — these are generated on the server, don't commit them
+data/users.json
+data/sessions.json
+data/logins.json
+data/
+
+# Scrapy
+.scrapy/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Netlify
+.netlify/
+
+# Node (if any)
+node_modules/

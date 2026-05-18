@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Account — SaaS Stack 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#fbf5e9;--surface:#f8efe1;--surface2:#f3e7d7;--border:#decdbd;--border2:#d3c4b1;--text:#111111;--muted:#4a4238;--dim:#7d7467;--accent:#111111;--error:#dc2626;--success:#21713e}
+html,body{height:100%}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.left{background:var(--accent);display:flex;flex-direction:column;justify-content:space-between;padding:48px;position:relative;overflow:hidden}
+.left::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 70% at 70% 40%,rgba(255,255,255,.05) 0%,transparent 60%)}
+.left-brand{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#fff;letter-spacing:-.02em;position:relative;z-index:1;display:flex;align-items:center;gap:10px}
+.brand-dot{width:8px;height:8px;background:#fff;border-radius:50%;opacity:.7}
+.left-content{position:relative;z-index:1}
+.left-quote{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,40px);font-weight:700;color:#fff;line-height:1.15;letter-spacing:-.03em;margin-bottom:20px}
+.left-quote em{font-style:italic;opacity:.7}
+.left-sub{font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:rgba(255,255,255,.55);line-height:1.75;margin-bottom:28px}
+.feature-list{display:flex;flex-direction:column;gap:12px;position:relative;z-index:1}
+.feat{display:flex;align-items:center;gap:12px;font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,.7)}
+.feat-dot{width:6px;height:6px;background:rgba(255,255,255,.5);border-radius:50%;flex-shrink:0}
+.left-footer{font-family:'Inter',sans-serif;font-size:12px;color:rgba(255,255,255,.35);position:relative;z-index:1}
+
+.right{display:flex;align-items:center;justify-content:center;padding:48px 40px;background:var(--bg);overflow-y:auto}
+.form-wrap{width:100%;max-width:400px}
+.form-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;margin-bottom:36px;transition:color .2s}
+.form-back:hover{color:var(--text)}
+.form-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:700;color:var(--text);letter-spacing:-.025em;line-height:1.1;margin-bottom:8px}
+.form-sub{font-family:'Inter',sans-serif;font-size:14px;font-weight:300;color:var(--muted);margin-bottom:28px}
+.field{margin-bottom:16px}
+.field label{display:block;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--text);letter-spacing:.04em;text-transform:uppercase;margin-bottom:8px}
+.field input{width:100%;padding:12px 16px;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;outline:none;transition:border-color .2s,box-shadow .2s}
+.field input:focus{border-color:#999;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.field input::placeholder{color:var(--dim)}
+
+/* Checkboxes */
+.check-group{margin:20px 0 4px}
+.check-label{display:flex;align-items:flex-start;gap:10px;font-family:'Inter',sans-serif;font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:12px;cursor:pointer}
+.check-label input[type=checkbox]{
+  width:16px;height:16px;
+  border:1.5px solid var(--border);
+  border-radius:4px;
+  accent-color:var(--accent);
+  flex-shrink:0;margin-top:2px;cursor:pointer;
+}
+.check-label a{color:var(--text);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.check-label a:hover{opacity:.7}
+
+.btn-submit{width:100%;padding:13px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;color:#fff;background:var(--accent);border:none;border-radius:8px;cursor:pointer;transition:all .2s;margin-top:8px}
+.btn-submit:hover{background:#333;transform:translateY(-1px)}
+.btn-submit:active{transform:translateY(0)}
+.btn-submit:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.error-msg{font-family:'Inter',sans-serif;font-size:13px;color:var(--error);margin-top:12px;display:none;padding:10px 14px;background:#fef2f2;border:1px solid #fecaca;border-radius:6px}
+.error-msg.show{display:block}
+.form-footer{margin-top:20px;font-family:'Inter',sans-serif;font-size:14px;color:var(--muted);text-align:center}
+.form-footer a{color:var(--text);font-weight:600;text-decoration:none}
+.form-footer a:hover{text-decoration:underline}
+@media(max-width:720px){body{grid-template-columns:1fr}.left{display:none}.right{padding:40px 24px}}
+</style>
+</head>
+<body>
+<div class="left">
+  <div class="left-brand"><div class="brand-dot"></div>SaaS Stack</div>
+  <div class="left-content">
+    <h2 class="left-quote">Join the<br><em>research.</em><br>Find your stack.</h2>
+    <p class="left-sub">Get access to the complete 13-tool breakdown — pricing, AI features, commissions, and more.</p>
+  </div>
+  <div class="feature-list">
+    <div class="feat"><span class="feat-dot"></span>Full pricing comparison across 4 categories</div>
+    <div class="feat"><span class="feat-dot"></span>Affiliate commission analysis & rankings</div>
+    <div class="feat"><span class="feat-dot"></span>AI feature breakdown per tool</div>
+    <div class="feat"><span class="feat-dot"></span>Free plan availability guide</div>
+    <div class="feat"><span class="feat-dot"></span>Personal recommendations & verdict</div>
+  </div>
+  <div class="left-footer">Internship Task · Purple Merit · April 2026</div>
+</div>
+<div class="right">
+  <div class="form-wrap">
+    <a href="start.html" class="form-back">← Back to home</a>
+    <h1 class="form-title">Create your account.</h1>
+    <p class="form-sub">Free access to the full SaaS comparison dashboard.</p>
+    <div class="field">
+      <label for="name">Full Name</label>
+      <input id="name" type="text" placeholder="Your name" autocomplete="name">
+    </div>
+    <div class="field">
+      <label for="email">Email Address</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="pw">Password</label>
+      <input id="pw" type="password" placeholder="Min. 6 characters" autocomplete="new-password">
+    </div>
+    <div class="check-group">
+      <label class="check-label">
+        <input type="checkbox" id="tandc">
+        <span>I agree to the <a href="terms.html" target="_blank" id="termsLink">Terms &amp; Conditions</a></span>
+      </label>
+      <label class="check-label">
+        <input type="checkbox" id="pp">
+        <span>I agree to the <a href="privacy.html" target="_blank" id="privacyLink">Privacy Policy</a></span>
+      </label>
+    </div>
+    <button class="btn-submit" id="btn">Create Account</button>
+    <div class="error-msg" id="err"></div>
+    <div class="form-footer">Already have an account? <a href="login.html">Sign in →</a></div>
+  </div>
+</div>
+<script type="module">
+import { signup, login } from './assets/auth.js';
+
+// Store form state in sessionStorage so Terms/Privacy back button restores it
+const saveState = () => {
+  sessionStorage.setItem('signup_draft', JSON.stringify({
+    name: document.getElementById('name').value,
+    email: document.getElementById('email').value,
+    tandc: document.getElementById('tandc').checked,
+    pp: document.getElementById('pp').checked
+  }));
+};
+
+// Restore state if returning from terms/privacy
+const draft = JSON.parse(sessionStorage.getItem('signup_draft')||'null');
+if(draft){
+  if(draft.name) document.getElementById('name').value = draft.name;
+  if(draft.email) document.getElementById('email').value = draft.email;
+  if(draft.tandc) document.getElementById('tandc').checked = true;
+  if(draft.pp) document.getElementById('pp').checked = true;
+}
+
+// Save state before navigating to terms/privacy
+document.getElementById('termsLink').addEventListener('click', saveState);
+document.getElementById('privacyLink').addEventListener('click', saveState);
+
+const btn = document.getElementById('btn');
+const errEl = document.getElementById('err');
+
+function showError(msg){errEl.textContent=msg;errEl.classList.add('show')}
+function clearError(){errEl.classList.remove('show')}
+
+btn.addEventListener('click', async () => {
+  clearError();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const pw = document.getElementById('pw').value.trim();
+  const t = document.getElementById('tandc').checked;
+  const p = document.getElementById('pp').checked;
+
+  if(!name||!email||!pw){showError('Please fill in all fields.');return}
+  if(pw.length<6){showError('Password must be at least 6 characters.');return}
+  if(!t||!p){showError('You must accept the Terms & Conditions and Privacy Policy to sign up.');return}
+
+  btn.textContent='Creating account…';btn.disabled=true;
+  try{
+    await signup({name,email,password:pw});
+    sessionStorage.removeItem('signup_draft');
+    const data = await login({email,password:pw});
+    location.href = data.role==='admin' ? 'admin.html' : 'index.html';
+  }catch(e){
+    showError(e.message||'Signup failed. Please try again.');
+    btn.textContent='Create Account';btn.disabled=false;
+  }
+});
+</script>
+</body>
+</html>

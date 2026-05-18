@@ -1,0 +1,1671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Stack 2026 — Ultimate Business Tools Comparison by Tanushree</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* Monochrome palette */
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --surface2:#f6f6f6;
+  --surface3:#efefef;
+  --border:#e6e6e6;
+  --border2:#dcdcdc;
+  --text:#000000;
+  --muted:#444444;
+  --dim:#777777;
+  --accent:#000000;
+  --accent2:#222222;
+  --accent3:#333333;
+  --accent4:#555555;
+  --accent5:#666666;
+  --glow-pink:rgba(0,0,0,0.02);
+  --glow-purple:rgba(0,0,0,0.02);
+  --glow-teal:rgba(0,0,0,0.02);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* Headings use Playfair Display for a professional look */
+h1,h2,h3,.sec-title,.nav-logo,.card-name,.p-name,.bento-title,.cta-banner-title,.hero-h1{font-family:'Playfair Display',serif}
+
+/* CURSOR */
+.cur{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transition:transform .1s;mix-blend-mode:difference}
+.cur-ring{width:32px;height:32px;border:1.5px solid var(--accent2);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transition:all .14s ease}
+
+/* NOISE OVERLAY */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");pointer-events:none;z-index:1000;opacity:.5}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);background:rgba(248,247,252,0.95);backdrop-filter:blur(24px)}
+.nav-logo{font-family:'Syne',sans-serif;font-size:17px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:10px}
+.nav-logo-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.6);opacity:.5}}
+.nav-center{display:flex;gap:28px;list-style:none}
+.nav-center a{font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+.nav-center a:hover{color:var(--text)}
+.nav-pill{font-size:11px;font-weight:700;background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;padding:5px 14px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase}
+.nav-logout{font-size:12px;font-weight:700;color:var(--muted);background:transparent;border:1px solid transparent;padding:10px 18px;border-radius:999px;cursor:pointer;transition:all .2s}
+.nav-logout:hover{color:var(--text);border-color:var(--border2);background:var(--surface2)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:100px 48px 80px;position:relative;overflow:hidden}
+.hero-mesh{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 60% 40%,rgba(0,0,0,0.04) 0%,transparent 65%),radial-gradient(ellipse 50% 70% at 10% 90%,rgba(0,0,0,0.03) 0%,transparent 55%),radial-gradient(ellipse 60% 50% at 90% 10%,rgba(0,0,0,0.02) 0%,transparent 50%)}
+.hero-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,0.03) 1px,transparent 1px);background-size:72px 72px}
+.hero-content{position:relative;z-index:2;max-width:1200px}
+.hero-kicker{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.kicker-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,0,0,0.06);border:1px solid rgba(0,0,0,0.08);padding:6px 16px;border-radius:100px;font-size:11px;font-weight:600;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase}
+.kicker-badge span{width:6px;height:6px;background:var(--accent2);border-radius:50%;animation:pulse 2s infinite}
+.hero-h1{font-family:'Syne',sans-serif;font-size:clamp(56px,9vw,120px);font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--text);margin-bottom:28px}
+.hero-h1 .ghost{-webkit-text-stroke:1px rgba(26,21,32,0.15);color:transparent}
+.hero-h1 .hot{background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:17px;color:var(--muted);max-width:580px;line-height:1.75;font-weight:300;margin-bottom:44px}
+.hero-sub strong{color:var(--text);font-weight:500}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px}
+.hero-cta{display:flex;flex-direction:column;gap:18px;max-width:760px;padding:26px 28px;border:1px solid rgba(0,0,0,0.06);background:rgba(0,0,0,0.02);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,0.06);margin-bottom:44px}
+.hero-cta-text{font-size:16px;line-height:1.8;color:rgba(26,21,32,0.9);font-weight:400}
+@media(max-width:720px){.hero-cta{padding:22px 20px}}
+.btn-hot{display:inline-flex;align-items:center;gap:10px;padding:14px 28px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;text-decoration:none;border-radius:4px;border:none;cursor:none;transition:all .25s;letter-spacing:.02em}
+.btn-hot:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(232,67,147,0.2)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:transparent;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border2);border-radius:4px;transition:all .25s;cursor:none}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+.btn-large{padding:16px 38px;font-size:15px}
+.cta-banner{width:100%;padding:80px 24px;background:linear-gradient(135deg,rgba(0,0,0,0.08),rgba(0,0,0,0.06));position:relative;overflow:hidden}
+.cta-banner::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at top left,rgba(255,255,255,0.6),transparent 20%),radial-gradient(circle at bottom right,rgba(0,0,0,0.04),transparent 22%);pointer-events:none}
+.cta-banner-inner{position:relative;max-width:920px;margin:0 auto;text-align:center;display:flex;flex-direction:column;gap:18px}
+.cta-banner-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.05;color:var(--text);letter-spacing:-.03em}
+.cta-banner-copy{font-size:17px;color:var(--muted);line-height:1.8;max-width:660px;margin:0 auto}
+@media(max-width:720px){.cta-banner{padding:64px 20px}.btn-hot.btn-large{width:100%;justify-content:center}}
+.btn-hot:hover{transform:translateY(-2px);box-shadow:0 16px 48px rgba(232,67,147,0.2)}
+.btn-ghost{display:inline-flex;align-items:center;gap:10px;padding:13px 28px;background:transparent;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;text-decoration:none;border:1px solid var(--border2);border-radius:4px;transition:all .25s;cursor:none}
+.btn-ghost:hover{border-color:var(--accent2);color:var(--accent2)}
+
+/* HERO BENTO STATS */
+.hero-bento{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;border:1px solid var(--border);background:var(--border)}
+.bento-stat{background:var(--surface);padding:22px 28px;position:relative;overflow:hidden;transition:background .2s}
+.bento-stat:hover{background:var(--surface2)}
+.bento-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent2);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.bento-stat:hover::before{transform:scaleX(1)}
+.b-num{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--text);line-height:1;display:block}
+.b-num.pink{color:var(--accent)}
+.b-num.teal{color:var(--accent3)}
+.b-num.gold{color:var(--accent4)}
+.b-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:4px;display:block}
+
+/* MARQUEE */
+.marquee-wrap{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface);overflow:hidden;position:relative}
+.marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:100px;z-index:2;pointer-events:none}
+.marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+.marquee-wrap::after{right:0;background:linear-gradient(270deg,var(--surface),transparent)}
+.marquee-label{text-align:center;font-size:9px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:var(--dim);padding:14px 0 0}
+.marquee-track{display:flex;width:max-content;animation:scroll 32s linear infinite;padding:12px 0 18px;align-items:center}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.mq-item{display:flex;align-items:center;gap:14px;padding:10px 40px;border-right:1px solid var(--border);white-space:nowrap;flex-shrink:0;cursor:none;transition:background .2s}
+
+.mq-item:hover{background:var(--surface2)}
+.mq-logo{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;flex-shrink:0;border:1px solid var(--border);color:#fff}
+.mq-name{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--text)}
+.mq-cat{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+
+/* CATEGORY TABS */
+.tab-section{padding:80px 48px 40px;max-width:1280px;margin:0 auto}
+.tab-bar{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:48px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:6px;width:fit-content}
+.tab-btn{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 20px;border:none;background:transparent;color:var(--muted);cursor:none;transition:all .2s;letter-spacing:.05em;text-transform:uppercase;border-radius:4px}
+.tab-btn:hover{color:var(--text)}
+.tab-btn.active{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+
+/* SECTION HEADER */
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;color:var(--accent2);letter-spacing:.18em;text-transform:uppercase;margin-bottom:16px}
+.sec-tag::before{content:'';width:24px;height:1px;background:var(--accent2)}
+.sec-title{font-family:'Syne',sans-serif;font-size:clamp(30px,4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.025em;color:var(--text);margin-bottom:14px}
+.sec-sub{font-size:15px;color:var(--muted);max-width:520px;line-height:1.65;font-weight:300;margin-bottom:48px}
+
+/* TOOL CARDS */
+.tools-section{padding:20px 48px 80px;max-width:1280px;margin:0 auto}
+.tools-grid{display:grid;grid-template-columns:1fr;gap:2px}
+.tool-card{background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:all .3s;position:relative;animation:fadeUp .5s ease both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.tool-card:nth-child(1){animation-delay:.04s}.tool-card:nth-child(2){animation-delay:.08s}.tool-card:nth-child(3){animation-delay:.12s}.tool-card:nth-child(4){animation-delay:.16s}.tool-card:nth-child(5){animation-delay:.2s}.tool-card:nth-child(6){animation-delay:.24s}.tool-card:nth-child(7){animation-delay:.28s}.tool-card:nth-child(8){animation-delay:.32s}
+.tool-card::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent2);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.tool-card:hover::after{transform:scaleY(1)}
+.tool-card:hover{border-color:var(--border2)}
+.tool-card.hidden{display:none}
+.card-head{display:grid;grid-template-columns:72px 1fr auto;cursor:pointer}
+.card-idx{display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-size:11px;font-weight:500;color:var(--dim);border-right:1px solid var(--border);padding:20px;letter-spacing:.1em}
+.card-meta{padding:20px 24px}
+.card-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.card-tagline{font-size:12px;color:var(--muted);font-weight:300}
+.card-right{padding:20px 24px;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:10px;border-left:1px solid var(--border);min-width:200px}
+.card-badge{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:2px}
+.badge-crm{background:rgba(232,67,147,0.15);color:var(--accent)}
+.badge-email{background:rgba(79,172,254,0.15);color:var(--accent5)}
+.badge-project{background:rgba(255,184,48,0.15);color:var(--accent4)}
+.badge-auto{background:rgba(0,229,195,0.15);color:var(--accent3)}
+.badge-best{background:rgba(0,0,0,0.06);color:var(--accent2)}
+.badge-top{background:linear-gradient(135deg,rgba(0,0,0,0.06),rgba(0,0,0,0.04));color:var(--accent);border:1px solid rgba(0,0,0,0.06)}
+.price-main{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text)}
+.price-sub{font-size:10px;color:var(--muted)}
+.expand-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border2);background:transparent;color:var(--muted);cursor:none;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;align-self:center}
+.expand-btn:hover,.expand-btn.open{border-color:var(--accent2);color:var(--accent2);background:rgba(0,0,0,0.06)}
+
+/* CARD BODY */
+.card-body{display:none;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--border)}
+.card-body.open{display:grid}
+.card-col{padding:24px;border-right:1px solid var(--border)}
+.card-col:last-child{border-right:none}
+.col-hd{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.18em;color:var(--dim);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:9px}
+.feat-item{display:flex;align-items:flex-start;gap:9px;font-size:12px;color:var(--muted);line-height:1.45;font-weight:300}
+.feat-item.yes{color:var(--text)}
+.dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.dot-yes{background:var(--accent3)}
+.dot-no{background:var(--accent)}
+.dot-mid{background:var(--accent4)}
+.comm-big{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;line-height:1;margin-bottom:4px}
+.comm-big.pink{color:var(--accent)}.comm-big.purple{color:var(--accent2)}.comm-big.teal{color:var(--accent3)}.comm-big.gold{color:var(--accent4)}.comm-big.blue{color:var(--accent5)}
+.comm-sub{font-size:11px;color:var(--muted);margin-bottom:16px}
+.bar-wrap{margin-bottom:16px}
+.bar-bg{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent2),var(--accent));border-radius:2px;transition:width 1.2s cubic-bezier(.23,1,.32,1)}
+.stars{font-size:14px;letter-spacing:2px;margin-bottom:3px}
+.stars-label{font-size:11px;color:var(--muted)}
+.free-tag{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;padding:4px 10px;border-radius:2px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.05em}
+.free-yes{background:rgba(0,229,195,0.1);color:var(--accent3)}
+.free-no{background:rgba(232,67,147,0.1);color:var(--accent)}
+.free-trial{background:rgba(255,184,48,0.1);color:var(--accent4)}
+.pricing-lines{font-size:12px;color:var(--muted);line-height:1.8;font-weight:300}
+.pricing-lines strong{color:var(--text);font-weight:500}
+
+/* VERDICT BAR */
+.card-verdict{display:none;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;background:rgba(0,0,0,0.02);border-top:1px solid var(--border)}
+.verdict-text{font-size:13px;color:var(--muted);line-height:1.6;max-width:640px;font-style:italic}
+.verdict-text em{color:var(--text);font-style:normal;font-weight:600}
+.visit-link{display:inline-flex;align-items:center;gap:6px;padding:8px 18px;background:transparent;border:1px solid var(--border2);color:var(--muted);font-size:11px;font-weight:600;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;cursor:none;white-space:nowrap}
+.visit-link:hover{border-color:var(--accent3);color:var(--accent3)}
+
+/* =============================================
+   NEW — PRICING TOGGLE SECTION
+   ============================================= */
+.pricing-section{padding:80px 48px;max-width:1280px;margin:0 auto}
+.pricing-toggle-wrap{display:flex;align-items:center;gap:16px;margin-bottom:52px;flex-wrap:wrap}
+.tog-label{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--muted);transition:color .25s;letter-spacing:.04em}
+.tog-label.active{color:var(--text)}
+.tog-switch{width:52px;height:28px;background:var(--surface2);border:1px solid var(--border2);border-radius:100px;position:relative;cursor:none;transition:background .3s;flex-shrink:0;padding:0}
+.tog-switch.on{background:linear-gradient(135deg,var(--accent2),var(--accent))}
+.tog-knob{width:20px;height:20px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:transform .3s cubic-bezier(.34,1.56,.64,1);display:block}
+.pricing-filter-wrap{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;align-items:center}
+.filter-btn{padding:8px 16px;background:var(--surface2);border:1px solid var(--border2);color:var(--muted);font-size:12px;font-weight:600;border-radius:6px;cursor:none;transition:all .25s;letter-spacing:.05em;text-transform:uppercase}
+.filter-btn:hover{border-color:var(--accent2);color:var(--accent2)}
+.filter-btn.active{background:linear-gradient(135deg,var(--accent2),var(--accent));border-color:transparent;color:#fff}
+.tog-switch.on .tog-knob{transform:translateX(24px)}
+.save-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(0,229,195,0.12);border:1px solid rgba(0,229,195,0.25);color:var(--accent3);font-size:11px;font-weight:700;padding:5px 14px;border-radius:100px;letter-spacing:.06em;text-transform:uppercase;animation:badgePop .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes badgePop{from{transform:scale(0.7);opacity:0}to{transform:scale(1);opacity:1}}
+.pricing-cards{display:flex;gap:16px;overflow-x:auto;padding:20px 0;background:var(--border);scrollbar-width:none;-ms-overflow-style:none}
+.pricing-cards::-webkit-scrollbar{display:none}
+@media(max-width:1100px){.pricing-cards{gap:12px}}
+@media(max-width:720px){.pricing-cards{gap:8px}}
+@media(max-width:480px){.pricing-cards{gap:6px}}
+.p-card{background:var(--surface);padding:28px 24px;position:relative;overflow:hidden;display:flex;flex-direction:column;transition:background .25s;min-width:280px;flex-shrink:0}
+.p-card:hover{background:var(--surface2)}
+.p-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--border2);transition:background .3s}
+.p-card:hover::after{background:var(--accent2)}
+.p-card.featured{background:var(--surface2)}
+.p-card.featured::after{background:linear-gradient(90deg,var(--accent3),var(--accent2))}
+.p-featured-ribbon{position:absolute;top:14px;right:-22px;background:linear-gradient(135deg,var(--accent3),var(--accent2));color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 32px;transform:rotate(45deg);transform-origin:center}
+.p-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.p-logo{width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:#fff;border:1px solid rgba(255,255,255,0.1)}
+.p-badge{font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 10px;border-radius:2px}
+.p-name{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--text);margin-bottom:4px}
+.p-tagline{font-size:11px;color:var(--muted);margin-bottom:20px;font-weight:300}
+.p-price-wrap{margin-bottom:16px}
+.p-price{display:flex;align-items:baseline;gap:2px;line-height:1}
+.p-currency{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--muted);margin-top:4px}
+.p-amount{font-family:'Syne',sans-serif;font-size:42px;font-weight:800;color:var(--text);transition:all .3s;display:inline-block}
+.p-amount.flip{animation:priceFlip .3s ease}
+@keyframes priceFlip{0%{transform:translateY(-8px);opacity:0}100%{transform:translateY(0);opacity:1}}
+.p-period{font-size:12px;color:var(--muted);margin-left:4px;font-weight:300}
+.p-saving{font-size:10px;color:var(--accent3);margin-top:6px;font-weight:600;letter-spacing:.04em;min-height:16px;transition:opacity .3s}
+.p-saving.hidden{opacity:0}
+.p-free-line{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-bottom:18px;font-weight:500}
+.p-free-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--accent3)}
+.p-free-dot.mid{background:var(--accent4)}
+.p-free-dot.no{background:var(--accent)}
+.p-feats{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:20px;flex:1}
+.p-feats li{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);font-weight:300;line-height:1.4}
+.pf-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.pf-dot.yes{background:var(--accent3)}.pf-dot.mid{background:var(--accent4)}.pf-dot.no{background:var(--accent)}
+.p-commission{font-size:11px;font-weight:700;color:var(--accent);margin-bottom:18px;letter-spacing:.02em}
+.p-cta{display:block;text-align:center;padding:10px 16px;border:1px solid var(--border2);color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;letter-spacing:.08em;text-transform:uppercase;transition:all .2s;cursor:none;margin-top:auto}
+.p-cta:hover{border-color:var(--accent2);color:var(--accent2)}
+.featured-cta{border-color:var(--accent3);color:var(--accent3)}
+.featured-cta:hover{background:rgba(0,229,195,0.08)}
+
+/* =============================================
+   NEW — UPGRADED FEATURE COMPARISON TABLE
+   ============================================= */
+.tier-tabs{display:flex;gap:4px;margin-bottom:32px;padding:5px;background:var(--surface);border:1px solid var(--border);width:fit-content;border-radius:4px}
+.tier-tab{font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;padding:8px 22px;border:none;background:transparent;color:var(--muted);cursor:none;transition:all .2s;letter-spacing:.04em;border-radius:3px}
+.tier-tab.active{background:var(--surface2);color:var(--text);border:1px solid var(--border2)}
+.tier-tab:hover{color:var(--text)}
+.feat-table{width:100%;border-collapse:collapse;font-size:12px;min-width:700px}
+.feat-table thead tr{background:var(--surface2)}
+.feat-table th{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;padding:16px 18px;text-align:center;color:var(--text);border-bottom:2px solid var(--border2);border-right:1px solid var(--border);vertical-align:middle;line-height:1.4}
+.feat-table th.feat-col{text-align:left;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.14em;min-width:160px}
+.feat-table th.th-highlight{border-bottom-color:var(--accent3)}
+.th-logo{width:32px;height:32px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:12px;font-weight:800;color:#fff;margin:0 auto 6px;border:1px solid rgba(255,255,255,0.1)}
+.th-best{font-size:9px;font-weight:700;color:var(--accent3);letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.feat-table td{padding:11px 18px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);text-align:center;vertical-align:middle;transition:background .15s}
+.feat-table td.feat-col{text-align:left;font-size:12px;color:var(--muted);background:var(--surface2);font-weight:400}
+.feat-table td.feat-category{text-align:left;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:var(--dim);background:var(--bg);padding:10px 18px 8px;border-bottom:1px solid var(--border)}
+.feat-table td.td-highlight{background:rgba(0,229,195,0.03)}
+.feat-table tr:hover td{background:rgba(255,255,255,0.012)}
+.feat-table tr:hover td.td-highlight{background:rgba(0,229,195,0.06)}
+.feat-table tr:hover td.feat-col,.feat-table tr:hover td.feat-category{background:var(--surface2)}
+.fc{font-size:12px;font-weight:600;white-space:nowrap}
+.fc.yes{color:var(--accent3)}.fc.no{color:var(--accent)}.fc.mid{color:var(--accent4)}.fc.win{color:var(--accent3);font-size:13px}.fc.best{color:var(--accent4)}.fc.plain{color:var(--muted)}.fc.ai{color:var(--accent2);font-weight:500;font-size:11px}
+.tier-row{display:table-row}.tier-row.hide{display:none}
+
+/* COMPARISON TABLE (kept for non-CRM full matrix) */
+.comp-wrap{padding:80px 48px;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.comp-inner{max-width:1280px;margin:0 auto}
+.table-scroll{overflow-x:auto}
+.comp-table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.comp-table th{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;padding:14px 18px;text-align:left;background:var(--surface2);color:var(--text);border-bottom:2px solid var(--border2);border-right:1px solid var(--border)}
+.comp-table th:first-child{color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.12em;min-width:140px}
+.comp-table th.hl{border-bottom-color:var(--accent);color:var(--accent)}
+.comp-table td{padding:12px 18px;border-bottom:1px solid var(--border);border-right:1px solid var(--border);vertical-align:middle;transition:background .2s;font-size:12px}
+.comp-table tr:hover td{background:rgba(255,255,255,0.015)}
+.comp-table td:first-child{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);background:var(--surface2)}
+.comp-table .win{color:var(--accent4);font-weight:700}.comp-table .good{color:var(--accent3)}.comp-table .ok{color:var(--accent4)}.comp-table .bad{color:var(--accent)}
+
+/* BENTO GRID */
+.bento-section{padding:60px 48px;max-width:1280px;margin:0 auto}
+.bento-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
+.bento-card{background:var(--surface);padding:24px;position:relative;overflow:hidden;transition:all .3s}
+.bento-card:hover{background:var(--surface2)}
+.bento-card.wide{grid-column:span 2}.bento-card.tall{grid-row:span 2}
+.bento-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent2)}
+.bento-card.pink::before{background:var(--accent)}.bento-card.teal::before{background:var(--accent3)}.bento-card.gold::before{background:var(--accent4)}.bento-card.blue::before{background:var(--accent5)}
+.bento-icon{font-size:32px;margin-bottom:16px}
+.bento-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:10px}
+.bento-body{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300}
+.bento-tag{display:inline-block;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:2px;margin-bottom:12px;background:rgba(0,0,0,0.04);color:var(--accent2)}
+.bento-tag.p{background:rgba(232,67,147,0.12);color:var(--accent)}.bento-tag.t{background:rgba(0,229,195,0.12);color:var(--accent3)}.bento-tag.g{background:rgba(255,184,48,0.12);color:var(--accent4)}.bento-tag.b{background:rgba(79,172,254,0.12);color:var(--accent5)}
+.bento-num{font-family:'Syne',sans-serif;font-size:56px;font-weight:800;color:var(--accent2);line-height:1;margin-bottom:8px}
+.bento-num.p{color:var(--accent)}.bento-num.t{color:var(--accent3)}.bento-num.g{color:var(--accent4)}
+.tool-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tool-pill{font-size:10px;font-weight:600;padding:4px 12px;border:1px solid var(--border2);color:var(--muted);border-radius:100px;letter-spacing:.04em;text-transform:uppercase;transition:all .2s}
+.tool-pill:hover{border-color:var(--accent2);color:var(--accent2)}
+.rank-list{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.rank-row{display:flex;align-items:center;gap:14px}
+.rank-n{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--border2);width:30px;flex-shrink:0;transition:color .2s}
+.bento-card:hover .rank-n{color:var(--dim)}
+.rank-info{flex:1}.rank-nm{font-size:14px;font-weight:600;color:var(--text)}.rank-why{font-size:11px;color:var(--muted)}
+.rank-pct{font-size:12px;font-weight:700;padding:2px 8px;border-radius:2px;background:rgba(0,0,0,0.04);color:var(--accent2)}
+.rank-pct.p{background:rgba(232,67,147,0.1);color:var(--accent)}.rank-pct.t{background:rgba(0,229,195,0.1);color:var(--accent3)}
+
+/* VERDICT CARDS */
+.verdict-section{padding:80px 48px;max-width:1280px;margin:0 auto}
+.verdict-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:40px}
+.v-card{background:var(--surface);border:1px solid var(--border);padding:28px;transition:all .3s;position:relative;overflow:hidden}
+.v-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent2)}
+.v-card.p::after{background:var(--accent)}.v-card.t::after{background:var(--accent3)}.v-card.g::after{background:var(--accent4)}
+.v-card:hover{transform:translateY(-4px);border-color:var(--border2)}
+.v-icon{font-size:32px;margin-bottom:14px}
+.v-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:700;color:var(--text);margin-bottom:6px}
+.v-sub{font-size:10px;color:var(--accent2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px}
+.v-sub.p{color:var(--accent)}.v-sub.t{color:var(--accent3)}.v-sub.g{color:var(--accent4)}
+.v-body{font-size:13px;color:var(--muted);line-height:1.7;font-weight:300}
+
+/* MY TAKE */
+.mytake-wrap{padding:80px 48px;background:var(--surface);border-top:1px solid var(--border)}
+.mytake-inner{max-width:1280px;margin:0 auto;display:grid;grid-template-columns:1fr 380px;gap:72px;align-items:start}
+.mytake-text p{font-size:15px;line-height:1.9;color:var(--muted);margin-bottom:18px;font-weight:300}
+.mytake-text p strong{color:var(--text);font-weight:500}
+.mytake-box{background:linear-gradient(135deg,rgba(0,0,0,0.03),rgba(0,0,0,0.01));border:1px solid rgba(0,0,0,0.06);padding:28px}
+.box-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--accent2);text-transform:uppercase;letter-spacing:.12em;margin-bottom:20px}
+.rank-item2{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.rank-item2:last-child{border-bottom:none}
+.ri-num{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--border2);width:32px;flex-shrink:0}
+.ri-name{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.ri-why{font-size:11px;color:var(--muted)}
+.ri-badge{font-size:9px;font-weight:700;padding:3px 8px;border-radius:2px;text-transform:uppercase;letter-spacing:.04em}
+
+/* SCRAPY */
+.scrapy-section{padding:60px 48px;max-width:1280px;margin:0 auto}
+.scrapy-box{background:var(--surface2);border:1px solid var(--border);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.scrapy-code{background:#1a1520;border:1px solid var(--border);padding:24px;border-radius:4px;font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);line-height:1.8;overflow:auto}
+.scrapy-code .kw{color:var(--accent2)}.scrapy-code .str{color:var(--accent3)}.scrapy-code .cm{color:var(--dim)}.scrapy-code .fn{color:var(--accent)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:36px 48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foot-l{font-size:12px;color:var(--muted);font-weight:300}
+.foot-l strong{color:var(--text);font-weight:600}
+.foot-r{display:flex;gap:20px;align-items:center}
+.foot-dot{width:6px;height:6px;background:var(--accent3);border-radius:50%;animation:pulse 2s infinite}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:0 20px}
+  .nav-center{display:none}
+  .hero,.tools-section,.tab-section,.bento-section,.verdict-section,.scrapy-section,.pricing-section{padding-left:20px;padding-right:20px}
+  .hero-h1{font-size:52px}
+  .hero-bento{grid-template-columns:repeat(2,1fr)}
+  .comp-wrap{padding:60px 20px}
+  .verdict-grid{grid-template-columns:1fr 1fr}
+  .mytake-inner{grid-template-columns:1fr}
+  .bento-grid{grid-template-columns:1fr}
+  .bento-card.wide,.bento-card.tall{grid-column:auto;grid-row:auto}
+  .card-head{grid-template-columns:52px 1fr}
+  .card-right{display:none}
+  .card-body{grid-template-columns:1fr}
+}
+
+/* FAQ SECTION */
+.faq-section{padding:80px 48px;max-width:1280px;margin:0 auto}
+.faq-accordion{display:flex;flex-direction:column;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.faq-item{background:var(--surface);overflow:hidden;transition:all .3s;position:relative;border-radius:0}
+.faq-item:hover{background:var(--surface2)}
+.faq-item::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--accent2);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
+.faq-item:hover::before{transform:scaleY(1)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 28px;cursor:pointer;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;color:var(--text);transition:background .2s}
+.faq-question:hover{background:var(--surface2)}
+.faq-icon{font-size:20px;color:var(--accent2);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-icon{transform:rotate(180deg)}
+.faq-answer{display:none;padding:0 28px 28px;font-size:15px;color:var(--muted);line-height:1.8;font-weight:300;border-top:1px solid var(--border);background:var(--surface2)}
+.faq-item.open .faq-answer{display:block}
+@media(max-width:680px){.faq-tabs{width:100%;justify-content:flex-start;overflow-x:auto}.faq-question{font-size:14px;padding:16px 20px}.faq-answer{padding:0 20px 20px}}
+
+/* DASHBOARD SECTION */
+.dashboard-section{padding:80px 48px;max-width:1280px;margin:0 auto}
+.metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;background:var(--border);margin-bottom:48px}
+@media(max-width:1000px){.metrics-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.metrics-grid{grid-template-columns:1fr}}
+.metric-card{background:var(--surface);padding:28px;position:relative;overflow:hidden;transition:all .3s;display:flex;flex-direction:column;gap:12px}
+.metric-card:hover{background:var(--surface2)}
+.metric-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent2);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.metric-card:hover::before{transform:scaleX(1)}
+.metric-card.pink::before{background:var(--accent)}.metric-card.teal::before{background:var(--accent3)}.metric-card.gold::before{background:var(--accent4)}.metric-card.blue::before{background:var(--accent5)}
+.metric-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.metric-value{font-family:'Syne',sans-serif;font-size:48px;font-weight:800;color:var(--text);line-height:1}
+.metric-value.pink{color:var(--accent)}.metric-value.teal{color:var(--accent3)}.metric-value.gold{color:var(--accent4)}.metric-value.blue{color:var(--accent5)}
+.metric-sub{font-size:12px;color:var(--muted);font-weight:300}
+.metric-trend{display:flex;align-items:center;gap:6px;font-size:11px;margin-top:8px}
+.trend-up{color:var(--accent3)}.trend-down{color:var(--accent)}.trend-flat{color:var(--muted)}
+
+.chart-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:32px;position:relative;overflow:hidden}
+.chart-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:28px}
+.chart-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text)}
+.chart-legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.chart-container{position:relative;height:320px;background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);border-radius:4px;padding:20px;display:flex;align-items:flex-end;gap:16px}
+.chart-bar{flex:1;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:4px 4px 0 0;position:relative;min-height:40px;transition:all .3s;cursor:pointer}
+.chart-bar:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.12)}
+.chart-bar-label{position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap;font-weight:500}
+.chart-bar.alt{background:linear-gradient(180deg,var(--accent3),var(--accent5))}
+.chart-tooltip{position:absolute;background:var(--surface2);border:1px solid var(--border2);padding:12px;border-radius:4px;font-size:12px;color:var(--muted);pointer-events:none;opacity:0;transition:opacity .2s;bottom:100%;left:50%;transform:translateX(-50%);white-space:nowrap;z-index:10}
+.chart-bar:hover .chart-tooltip{opacity:1}
+@media(max-width:680px){.chart-container{height:240px}.chart-bar-label{font-size:10px}}
+
+.legal-section{padding:80px 48px;max-width:1280px;margin:0 auto;background:var(--surface);border-top:1px solid var(--border)}
+.legal-section .legal-card{padding:32px;background:var(--surface2);border:1px solid var(--border);border-radius:24px}
+.legal-section .legal-card h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;margin-bottom:14px}
+.legal-section .legal-card p{color:var(--muted);margin-bottom:16px;font-size:15px;line-height:1.75}
+
+</style>
+</head>
+<body>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav>
+  <div class="nav-logo"><div class="nav-logo-dot"></div>SaaS Stack</div>
+  <ul class="nav-center">
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#compare">Compare</a></li>
+    <li><a href="#usecases">Use Cases</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#verdict">My Take</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="nav-pill">2026 Edition</span>
+    <button class="nav-logout" id="logoutBtn" type="button">Logout</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-mesh"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">
+      <span class="kicker-badge"><span></span>Internship Task · Purple Merit · April 2026</span>
+    </div>
+    <h1 class="hero-h1">SaaS Tools<br><span class="ghost">Ultimate</span><br><span class="hot">Breakdown.</span></h1>
+    <p class="hero-sub">I explored <strong>13 leading SaaS platforms</strong> — CRMs, email tools, project managers, and automation suites — comparing pricing, AI capabilities, and affiliate potential so you can pick the right stack.</p>
+    <div class="hero-cta">
+      <p class="hero-cta-text">Ready to choose the best SaaS setup for growth? Grab the curated stack recommendation now, tailored for founders who want speed, value, and affiliate upside.</p>
+      <div class="hero-actions">
+        <a href="#tools" class="btn-hot">Explore All 13 Tools ↓</a>
+        <a href="#verdict" class="btn-ghost">Jump to Rankings →</a>
+      </div>
+    </div>
+    <div class="hero-bento">
+      <div class="bento-stat"><span class="b-num" data-count="13">0</span><span class="b-label">Tools Compared</span></div>
+      <div class="bento-stat"><span class="b-num pink" data-count="33">0</span><span class="b-label">Max Commission %</span></div>
+      <div class="bento-stat"><span class="b-num teal">4</span><span class="b-label">Categories</span></div>
+      <div class="bento-stat"><span class="b-num gold">$0</span><span class="b-label">Best Starting Price</span></div>
+      <div class="bento-stat"><span class="b-num">Apr 22</span><span class="b-label">Research Date</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-banner-inner">
+    <p class="sec-tag">Instant SaaS Clarity</p>
+    <h2 class="cta-banner-title">Choose the ideal SaaS stack with one smart move.</h2>
+    <p class="cta-banner-copy">Download the curated comparison snapshot and get the best packages, revenue potential, and tool fit—without the research overload.</p>
+    <a href="#tools" class="btn-hot btn-large">Get the SaaS Stack Guide</a>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-label">Tools Explored</div>
+  <div class="marquee-track" id="mTrack">
+    <div class="mq-item"><div class="mq-logo" style="background:#ff7a59">HS</div><div><div class="mq-name">HubSpot</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#00a1e0">SF</div><div><div class="mq-name">Salesforce</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#e42527">ZO</div><div><div class="mq-name">Zoho CRM</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#0d9e51">PD</div><div><div class="mq-name">Pipedrive</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#1d74f5">FS</div><div><div class="mq-name">Freshsales</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ffd814;color:#000">MC</div><div><div class="mq-name">Mailchimp</div><div class="mq-cat">Email</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ff6b35">AC</div><div><div class="mq-name">ActiveCampaign</div><div class="mq-cat">Email</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#0099e5">BR</div><div><div class="mq-name">Brevo</div><div class="mq-cat">Email</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#0052cc">JR</div><div><div class="mq-name">Jira</div><div class="mq-cat">Project Mgmt</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ff1744">AS</div><div><div class="mq-name">Asana</div><div class="mq-cat">Project Mgmt</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#000">NO</div><div><div class="mq-name">Notion</div><div class="mq-cat">Workspace</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#e44d26">ZP</div><div><div class="mq-name">Zapier</div><div class="mq-cat">Automation</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ff6b6b">MA</div><div><div class="mq-name">Make</div><div class="mq-cat">Automation</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ff7a59">HS</div><div><div class="mq-name">HubSpot</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#00a1e0">SF</div><div><div class="mq-name">Salesforce</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#e42527">ZO</div><div><div class="mq-name">Zoho CRM</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#0d9e51">PD</div><div><div class="mq-name">Pipedrive</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#1d74f5">FS</div><div><div class="mq-name">Freshsales</div><div class="mq-cat">CRM</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ffd814;color:#000">MC</div><div><div class="mq-name">Mailchimp</div><div class="mq-cat">Email</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ff6b35">AC</div><div><div class="mq-name">ActiveCampaign</div><div class="mq-cat">Email</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#0099e5">BR</div><div><div class="mq-name">Brevo</div><div class="mq-cat">Email</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#0052cc">JR</div><div><div class="mq-name">Jira</div><div class="mq-cat">Project Mgmt</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ff1744">AS</div><div><div class="mq-name">Asana</div><div class="mq-cat">Project Mgmt</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#000">NO</div><div><div class="mq-name">Notion</div><div class="mq-cat">Workspace</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#e44d26">ZP</div><div><div class="mq-name">Zapier</div><div class="mq-cat">Automation</div></div></div>
+    <div class="mq-item"><div class="mq-logo" style="background:#ff6b6b">MA</div><div><div class="mq-name">Make</div><div class="mq-cat">Automation</div></div></div>
+  </div>
+</div>
+
+<!-- OVERVIEW SECTION -->
+<section class="tab-section" id="overview">
+  <div class="sec-tag reveal">Research Scope</div>
+  <h2 class="sec-title reveal">Why I Explored These Tools</h2>
+  <p class="sec-sub reveal">I explored these tools to help founders avoid the common trap of choosing shiny features over <strong>practical, profitable solutions</strong>. Too many SaaS comparisons focus on bells and whistles — I wanted to find tools that actually drive revenue through affiliate commissions while solving real business problems.</p>
+</section>
+
+<!-- TOOLS SECTION -->
+<section class="tools-section" id="tools">
+  <div class="sec-tag reveal">Category Filter</div>
+  <div class="tab-bar reveal">
+    <button class="tab-btn active" onclick="filterTools('all',this)">All 13 Tools</button>
+    <button class="tab-btn" onclick="filterTools('crm',this)">CRM</button>
+    <button class="tab-btn" onclick="filterTools('email',this)">Email Marketing</button>
+    <button class="tab-btn" onclick="filterTools('project',this)">Project Mgmt</button>
+    <button class="tab-btn" onclick="filterTools('automation',this)">Automation</button>
+    <button class="tab-btn" onclick="filterTools('free',this)">Free Plans</button>
+    <button class="tab-btn" onclick="filterTools('highcomm',this)">High Commission 🔥</button>
+  </div>
+  <div class="tools-grid" id="toolsGrid">
+    <article class="tool-card" data-tags="crm free highcomm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">01</div>
+        <div class="card-meta"><div class="card-name">🟠 HubSpot CRM</div><div class="card-tagline">All-in-one growth platform — the startup favourite</div></div>
+        <div class="card-right"><span class="card-badge badge-crm">CRM</span><div class="price-main">$45<span style="font-size:14px;font-weight:400;color:var(--muted)">/mo</span></div><div class="price-sub">Sales Hub Starter · Free tools available</div><button class="expand-btn" id="eb-1">+</button></div>
+      </div>
+      <div class="card-body" id="cb-1">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Free CRM tools genuinely powerful</li><li class="feat-item yes"><span class="dot dot-yes"></span>Breeze AI drafts emails, summarises calls</li><li class="feat-item yes"><span class="dot dot-yes"></span>Marketing, Sales & Service hubs connect</li><li class="feat-item"><span class="dot dot-mid"></span>Advanced reporting only on paid plans</li><li class="feat-item"><span class="dot dot-no"></span>Professional at $450/mo is a big jump</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing (Sales Hub)</div><div class="free-tag free-yes">✓ Free CRM Tools</div><div class="pricing-lines"><strong>Free</strong> — unlimited contacts<br><strong>Starter $45/mo</strong> — email automation<br><strong>Professional $450/mo</strong> — sequences<br><strong>Enterprise $1,500/mo</strong> — full AI</div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big pink">30%</div><div class="comm-sub">Recurring monthly</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Excellent</div></div>
+      </div>
+      <div class="card-verdict" id="cv-1"><p class="verdict-text"><em>HubSpot is the easiest to recommend</em> because the free tools genuinely convert.</p><a href="https://hubspot.com" target="_blank" class="visit-link">Visit HubSpot ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="crm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">02</div>
+        <div class="card-meta"><div class="card-name">🔵 Salesforce</div><div class="card-tagline">The enterprise giant — powerful, complex, and pricey</div></div>
+        <div class="card-right"><span class="card-badge badge-crm">CRM · Enterprise</span><div class="price-main">$25<span style="font-size:14px;font-weight:400;color:var(--muted)">/user</span></div><div class="price-sub">Starter Suite · No free plan</div><button class="expand-btn" id="eb-2">+</button></div>
+      </div>
+      <div class="card-body" id="cb-2">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Einstein AI — predictive lead scoring</li><li class="feat-item yes"><span class="dot dot-yes"></span>7,000+ integrations on AppExchange</li><li class="feat-item yes"><span class="dot dot-yes"></span>Highly customisable workflows</li><li class="feat-item"><span class="dot dot-no"></span>Steep learning curve</li><li class="feat-item"><span class="dot dot-no"></span>Pro Suite $100/user/mo adds up fast</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-no">✗ No Free Plan</div><div class="pricing-lines"><strong>Starter Suite $25/user/mo</strong><br><strong>Pro Suite $100/user/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big blue">10%</div><div class="comm-sub">Per referral</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:30%"></div></div></div><div class="stars">⭐⭐⭐</div><div class="stars-label">Ease of use — Moderate</div></div>
+      </div>
+      <div class="card-verdict" id="cv-2"><p class="verdict-text"><em>High deal values mean each referral earns more.</em> Best for enterprise audiences.</p><a href="https://salesforce.com" target="_blank" class="visit-link">Visit Salesforce ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="crm free">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">03</div>
+        <div class="card-meta"><div class="card-name">🟡 Zoho CRM</div><div class="card-tagline">Maximum features at minimum cost — the hidden gem</div></div>
+        <div class="card-right"><span class="card-badge badge-crm">CRM · Best Value</span><div class="price-main">₹1,300<span style="font-size:14px;font-weight:400;color:var(--muted)">/user</span></div><div class="price-sub">Standard · Free for 3 users</div><button class="expand-btn" id="eb-3">+</button></div>
+      </div>
+      <div class="card-body" id="cb-3">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Zia AI — predictions, anomaly detection</li><li class="feat-item yes"><span class="dot dot-yes"></span>Free plan supports up to 3 users</li><li class="feat-item yes"><span class="dot dot-yes"></span>Integrated with 50+ Zoho apps</li><li class="feat-item"><span class="dot dot-mid"></span>UI less polished than HubSpot</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing (INR)</div><div class="free-tag free-yes">✓ Free (up to 3 users)</div><div class="pricing-lines"><strong>Standard ₹1,300/user/mo</strong><br><strong>Professional ₹2,100/user/mo</strong><br><strong>Enterprise ₹3,000/user/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big gold">15%</div><div class="comm-sub">Recurring monthly</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:45%"></div></div></div><div class="stars">⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Good</div></div>
+      </div>
+      <div class="card-verdict" id="cv-3"><p class="verdict-text"><em>Zoho is massively underrated.</em> The 3-user free tier makes conversion easy.</p><a href="https://zoho.com/crm" target="_blank" class="visit-link">Visit Zoho CRM ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="crm highcomm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">04</div>
+        <div class="card-meta"><div class="card-name">🟢 Pipedrive</div><div class="card-tagline">Built by salespeople — cleanest pipeline on the market</div></div>
+        <div class="card-right"><span class="card-badge badge-top">🔥 Top Commission</span><div class="price-main">$19<span style="font-size:14px;font-weight:400;color:var(--muted)">/user</span></div><div class="price-sub">Lite · 14-day free trial</div><button class="expand-btn" id="eb-4">+</button></div>
+      </div>
+      <div class="card-body" id="cb-4">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Visual deal pipeline best-in-class</li><li class="feat-item yes"><span class="dot dot-yes"></span>Activity-based selling built in</li><li class="feat-item yes"><span class="dot dot-yes"></span>Fast setup, 500+ integrations</li><li class="feat-item"><span class="dot dot-mid"></span>AI limited on lower plans</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-trial">⏱ 14-day free trial</div><div class="pricing-lines"><strong>Lite $19/user/mo</strong><br><strong>Growth $34/user/mo</strong><br><strong>Premium $64/user/mo</strong><br><strong>Ultimate $89/user/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big teal">33%</div><div class="comm-sub">Recurring — highest on list</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--accent3),var(--accent2))"></div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Excellent</div></div>
+      </div>
+      <div class="card-verdict" id="cv-4"><p class="verdict-text"><em>Pipedrive offers the highest recurring commission at 33%.</em> Best affiliate pick for sales-focused audiences.</p><a href="https://pipedrive.com" target="_blank" class="visit-link">Visit Pipedrive ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="crm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">05</div>
+        <div class="card-meta"><div class="card-name">🩵 Freshsales</div><div class="card-tagline">Modern, AI-powered, and built for growing teams</div></div>
+        <div class="card-right"><span class="card-badge badge-crm">CRM · Modern</span><div class="price-main">₹749<span style="font-size:14px;font-weight:400;color:var(--muted)">/user</span></div><div class="price-sub">Growth · 21-day free trial</div><button class="expand-btn" id="eb-5">+</button></div>
+      </div>
+      <div class="card-body" id="cb-5">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Freddy AI scoring, deal prediction</li><li class="feat-item yes"><span class="dot dot-yes"></span>Built-in phone, email, live chat</li><li class="feat-item yes"><span class="dot dot-yes"></span>Clean modern UI</li><li class="feat-item"><span class="dot dot-mid"></span>No permanent free plan</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing (INR)</div><div class="free-tag free-trial">⏱ 21-day trial · No credit card</div><div class="pricing-lines"><strong>Growth ₹749/user/mo</strong><br><strong>Pro ₹3,239/user/mo</strong><br><strong>Enterprise ₹4,899/user/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big blue">15%</div><div class="comm-sub">Recurring monthly</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:45%"></div></div></div><div class="stars">⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Good</div></div>
+      </div>
+      <div class="card-verdict" id="cv-5"><p class="verdict-text"><em>Freshsales is the dark horse.</em> Great for Indian startups.</p><a href="https://freshworks.com/crm/sales" target="_blank" class="visit-link">Visit Freshsales ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="email free">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">06</div>
+        <div class="card-meta"><div class="card-name">📧 Mailchimp</div><div class="card-tagline">The world's most recognisable email marketing platform</div></div>
+        <div class="card-right"><span class="card-badge badge-email">Email Marketing</span><div class="price-main">$13<span style="font-size:14px;font-weight:400;color:var(--muted)">/mo</span></div><div class="price-sub">Essentials · Free plan available</div><button class="expand-btn" id="eb-6">+</button></div>
+      </div>
+      <div class="card-body" id="cb-6">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>100+ email templates</li><li class="feat-item yes"><span class="dot dot-yes"></span>AI subject line writer</li><li class="feat-item yes"><span class="dot dot-yes"></span>Strong analytics</li><li class="feat-item"><span class="dot dot-no"></span>Pricing scales steeply</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-yes">✓ Free up to 500 contacts</div><div class="pricing-lines"><strong>Free</strong> — 500 contacts<br><strong>Essentials $13/mo</strong><br><strong>Standard $20/mo</strong><br><strong>Premium $350/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big purple">30%</div><div class="comm-sub">Per referral</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:90%"></div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Excellent</div></div>
+      </div>
+      <div class="card-verdict" id="cv-6"><p class="verdict-text"><em>Mailchimp is synonymous with email marketing.</em></p><a href="https://mailchimp.com" target="_blank" class="visit-link">Visit Mailchimp ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="email highcomm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">07</div>
+        <div class="card-meta"><div class="card-name">🔶 ActiveCampaign</div><div class="card-tagline">Email + CRM + automation in one powerful platform</div></div>
+        <div class="card-right"><span class="card-badge badge-email">Email · Automation</span><div class="price-main">$19<span style="font-size:14px;font-weight:400;color:var(--muted)">/mo</span></div><div class="price-sub">Starter · 14-day trial</div><button class="expand-btn" id="eb-7">+</button></div>
+      </div>
+      <div class="card-body" id="cb-7">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Visual flow editor excellent</li><li class="feat-item yes"><span class="dot dot-yes"></span>Built-in CRM with deal tracking</li><li class="feat-item yes"><span class="dot dot-yes"></span>AI predictive sending</li><li class="feat-item"><span class="dot dot-mid"></span>Learning curve on complex automation</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing (1k contacts)</div><div class="free-tag free-trial">⏱ 14-day free trial</div><div class="pricing-lines"><strong>Starter $19/mo</strong><br><strong>Plus $49/mo</strong><br><strong>Professional $149/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big teal">20%</div><div class="comm-sub">Recurring monthly</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div></div><div class="stars">⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Good</div></div>
+      </div>
+      <div class="card-verdict" id="cv-7"><p class="verdict-text"><em>ActiveCampaign is the power-user's email tool.</em></p><a href="https://activecampaign.com" target="_blank" class="visit-link">Visit ActiveCampaign ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="email free">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">08</div>
+        <div class="card-meta"><div class="card-name">🔵 Brevo</div><div class="card-tagline">Affordable email + SMS + WhatsApp marketing</div></div>
+        <div class="card-right"><span class="card-badge badge-email">Email · SMS</span><div class="price-main">$9<span style="font-size:14px;font-weight:400;color:var(--muted)">/mo</span></div><div class="price-sub">Starter · Generous free plan</div><button class="expand-btn" id="eb-8">+</button></div>
+      </div>
+      <div class="card-body" id="cb-8">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Unlimited contacts on all plans</li><li class="feat-item yes"><span class="dot dot-yes"></span>SMS, WhatsApp, push in one dashboard</li><li class="feat-item yes"><span class="dot dot-yes"></span>300 emails/day free</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-yes">✓ Free — 300 emails/day</div><div class="pricing-lines"><strong>Free</strong> — unlimited contacts<br><strong>Starter $9/mo</strong><br><strong>Business $18/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big blue">€5</div><div class="comm-sub">Per referral + 5% spend</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:40%"></div></div></div><div class="stars">⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Good</div></div>
+      </div>
+      <div class="card-verdict" id="cv-8"><p class="verdict-text"><em>Brevo is exceptional value.</em> Unlimited contacts on a free plan is rare.</p><a href="https://brevo.com" target="_blank" class="visit-link">Visit Brevo ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="project free">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">09</div>
+        <div class="card-meta"><div class="card-name">🟦 Jira</div><div class="card-tagline">The developer's project tracker — powerful and ubiquitous</div></div>
+        <div class="card-right"><span class="card-badge badge-project">Project Mgmt</span><div class="price-main">$8.15<span style="font-size:14px;font-weight:400;color:var(--muted)">/user</span></div><div class="price-sub">Standard · Free for 10 users</div><button class="expand-btn" id="eb-9">+</button></div>
+      </div>
+      <div class="card-body" id="cb-9">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Industry standard for agile/scrum</li><li class="feat-item yes"><span class="dot dot-yes"></span>Atlassian Intelligence AI</li><li class="feat-item yes"><span class="dot dot-yes"></span>Deep GitHub/GitLab integration</li><li class="feat-item"><span class="dot dot-no"></span>Complex for non-technical teams</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-yes">✓ Free — up to 10 users</div><div class="pricing-lines"><strong>Standard $8.15/user/mo</strong><br><strong>Premium $16/user/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big purple">10%</div><div class="comm-sub">Via Atlassian partner</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:30%"></div></div></div><div class="stars">⭐⭐⭐</div><div class="stars-label">Ease of use — Moderate</div></div>
+      </div>
+      <div class="card-verdict" id="cv-9"><p class="verdict-text">High retention rate — <em>teams that adopt Jira rarely leave.</em></p><a href="https://atlassian.com/software/jira" target="_blank" class="visit-link">Visit Jira ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="project free highcomm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">10</div>
+        <div class="card-meta"><div class="card-name">🔴 Asana</div><div class="card-tagline">Beautiful project management for cross-functional teams</div></div>
+        <div class="card-right"><span class="card-badge badge-project">Project Mgmt</span><div class="price-main">$13.49<span style="font-size:14px;font-weight:400;color:var(--muted)">/user</span></div><div class="price-sub">Premium · Free plan available</div><button class="expand-btn" id="eb-10">+</button></div>
+      </div>
+      <div class="card-body" id="cb-10">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Best multi-view — list, board, timeline</li><li class="feat-item yes"><span class="dot dot-yes"></span>Asana AI smart summaries</li><li class="feat-item yes"><span class="dot dot-yes"></span>Goals connect tasks to OKRs</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-yes">✓ Free — 15 users</div><div class="pricing-lines"><strong>Premium $13.49/user/mo</strong><br><strong>Business $30.49/user/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big pink">20%</div><div class="comm-sub">Recurring via Impact.com</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Excellent</div></div>
+      </div>
+      <div class="card-verdict" id="cv-10"><p class="verdict-text"><em>Asana is the non-developer's Jira.</em></p><a href="https://asana.com" target="_blank" class="visit-link">Visit Asana ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="project free">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">11</div>
+        <div class="card-meta"><div class="card-name">⬛ Notion</div><div class="card-tagline">The all-in-one workspace for docs, wikis, and databases</div></div>
+        <div class="card-right"><span class="card-badge badge-best">Cult Favourite</span><div class="price-main">$12<span style="font-size:14px;font-weight:400;color:var(--muted)">/user</span></div><div class="price-sub">Plus · Free plan available</div><button class="expand-btn" id="eb-11">+</button></div>
+      </div>
+      <div class="card-body" id="cb-11">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Notion AI deeply integrated</li><li class="feat-item yes"><span class="dot dot-yes"></span>Flexible blocks system</li><li class="feat-item yes"><span class="dot dot-yes"></span>Free plan genuinely useful</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-yes">✓ Free for individuals</div><div class="pricing-lines"><strong>Plus $10/user/mo (annual)</strong><br><strong>$12/user/mo (monthly)</strong><br><strong>Business $20/user/mo (annual)</strong><br><strong>$24/user/mo (monthly)</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big gold">50%</div><div class="comm-sub">First-year (then 25%)</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:100%;background:linear-gradient(90deg,var(--accent4),var(--accent))"></div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Excellent</div></div>
+      </div>
+      <div class="card-verdict" id="cv-11"><p class="verdict-text"><em>Notion's 50% first-year commission is the highest I found.</em></p><a href="https://notion.so" target="_blank" class="visit-link">Visit Notion ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="automation free highcomm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">12</div>
+        <div class="card-meta"><div class="card-name">⚡ Zapier</div><div class="card-tagline">The glue of the internet — connect any app to any app</div></div>
+        <div class="card-right"><span class="card-badge badge-auto">Automation</span><div class="price-main">$19.99<span style="font-size:14px;font-weight:400;color:var(--muted)">/mo</span></div><div class="price-sub">Professional · Free plan available</div><button class="expand-btn" id="eb-12">+</button></div>
+      </div>
+      <div class="card-body" id="cb-12">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>7,000+ app integrations</li><li class="feat-item yes"><span class="dot dot-yes"></span>Zapier AI Copilot builds Zaps</li><li class="feat-item yes"><span class="dot dot-yes"></span>Multi-step Zaps on free plan</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-yes">✓ Free — 100 tasks/mo</div><div class="pricing-lines"><strong>Professional $19.99/mo</strong><br><strong>Team $103.50/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big teal">20%</div><div class="comm-sub">Recurring 12-month</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Excellent</div></div>
+      </div>
+      <div class="card-verdict" id="cv-12"><p class="verdict-text"><em>Zapier is everywhere</em> — referral conversion is extremely high.</p><a href="https://zapier.com" target="_blank" class="visit-link">Visit Zapier ↗</a></div>
+    </article>
+    <article class="tool-card" data-tags="automation free highcomm">
+      <div class="card-head" onclick="toggleTool(this)">
+        <div class="card-idx">13</div>
+        <div class="card-meta"><div class="card-name">🔴 Make</div><div class="card-tagline">Visual automation powerhouse — Zapier's smarter rival</div></div>
+        <div class="card-right"><span class="card-badge badge-auto">Automation · Visual</span><div class="price-main">$9<span style="font-size:14px;font-weight:400;color:var(--muted)">/mo</span></div><div class="price-sub">Core · Free plan available</div><button class="expand-btn" id="eb-13">+</button></div>
+      </div>
+      <div class="card-body" id="cb-13">
+        <div class="card-col"><div class="col-hd">What I Found</div><ul class="feat-list"><li class="feat-item yes"><span class="dot dot-yes"></span>Visual scenario builder — best-in-class</li><li class="feat-item yes"><span class="dot dot-yes"></span>2,000 app integrations</li><li class="feat-item yes"><span class="dot dot-yes"></span>Error handling far superior to Zapier</li></ul></div>
+        <div class="card-col"><div class="col-hd">Pricing</div><div class="free-tag free-yes">✓ Free — 1,000 ops/mo</div><div class="pricing-lines"><strong>Core $9/mo</strong><br><strong>Pro $16/mo</strong><br><strong>Teams $29/mo</strong></div></div>
+        <div class="card-col"><div class="col-hd">Affiliate Potential</div><div class="comm-big pink">20%</div><div class="comm-sub">Recurring lifetime</div><div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:60%;background:linear-gradient(90deg,var(--accent),var(--accent2))"></div></div></div><div class="stars">⭐⭐⭐⭐⭐</div><div class="stars-label">Ease of use — Excellent</div></div>
+      </div>
+      <div class="card-verdict" id="cv-13"><p class="verdict-text"><em>Make is the best automation tool I tested.</em> 20% lifetime beats Zapier's 12-month limit.</p><a href="https://make.com" target="_blank" class="visit-link">Visit Make ↗</a></div>
+    </article>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NEW SECTION 1 — PRICING TOGGLE
+     ═══════════════════════════════════════════ -->
+<section class="pricing-section" id="pricing">
+  <div class="sec-tag reveal">Pricing Intelligence</div>
+  <h2 class="sec-title reveal">What You'll Actually Pay</h2>
+  <p class="sec-sub reveal">Real pricing across all 13 tools — toggle between monthly and annual to see your savings.</p>
+  <div class="pricing-toggle-wrap reveal">
+    <span class="tog-label active" id="tog-monthly">Monthly</span>
+    <button class="tog-switch" id="togBtn" onclick="switchBilling()">
+      <span class="tog-knob" id="togKnob"></span>
+    </button>
+    <span class="tog-label" id="tog-annual">Annual</span>
+    <span class="save-badge">Save up to 26%</span>
+  </div>
+  <div class="pricing-filter-wrap reveal">
+    <button class="filter-btn active" onclick="filterPricingCards('all')">All Tools</button>
+    <button class="filter-btn" onclick="filterPricingCards('crm')">💼 CRM</button>
+    <button class="filter-btn" onclick="filterPricingCards('email')">📧 Email</button>
+    <button class="filter-btn" onclick="filterPricingCards('project')">📋 Project</button>
+    <button class="filter-btn" onclick="filterPricingCards('automation')">⚙️ Automation</button>
+  </div>
+  <div class="pricing-cards reveal">
+    <div class="p-card" data-tool="hubspot" data-category="crm">
+      <div class="p-card-top"><div class="p-logo" style="background:#ff7a59">HS</div><div class="p-badge badge-crm">CRM · Popular</div></div>
+      <div class="p-name">HubSpot</div>
+      <div class="p-tagline">Best free → paid conversion</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">₹</span><span class="p-amount" data-monthly="752" data-annual="752">752</span><span class="p-period">/mo</span></div>
+        <div class="p-saving" id="save-hubspot" style="opacity:0">Save 55%</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot"></span>Free CRM tools available</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Unlimited contacts</li>
+        <li><span class="pf-dot yes"></span>Breeze AI assistant</li>
+        <li><span class="pf-dot yes"></span>Email automation</li>
+        <li><span class="pf-dot yes"></span>Deal pipeline</li>
+        <li><span class="pf-dot mid"></span>Advanced reports (paid)</li>
+      </ul>
+      <div class="p-commission">🔥 30% recurring commission</div>
+      <a href="https://hubspot.com" target="_blank" class="p-cta">Explore HubSpot ↗</a>
+    </div>
+    <div class="p-card featured" data-tool="pipedrive" data-category="crm">
+      <div class="p-featured-ribbon">Top Pick</div>
+      <div class="p-card-top"><div class="p-logo" style="background:#0d9e51">PD</div><div class="p-badge badge-top">🔥 Top Pick</div></div>
+      <div class="p-name">Pipedrive</div>
+      <div class="p-tagline">Built by salespeople</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="14" data-annual="14">14</span><span class="p-period">/user/mo</span></div>
+        <div class="p-saving" id="save-pipedrive" style="opacity:0">—</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot mid"></span>14-day free trial</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Visual deal pipeline</li>
+        <li><span class="pf-dot yes"></span>Activity-based selling</li>
+        <li><span class="pf-dot yes"></span>500+ integrations</li>
+        <li><span class="pf-dot yes"></span>AI reports</li>
+        <li><span class="pf-dot yes"></span>Fast 30-min onboarding</li>
+      </ul>
+      <div class="p-commission" style="color:var(--accent3)">💰 33% recurring — highest on list</div>
+      <a href="https://pipedrive.com" target="_blank" class="p-cta featured-cta">Explore Pipedrive ↗</a>
+    </div>
+    <div class="p-card" data-tool="zoho" data-category="crm">
+      <div class="p-card-top"><div class="p-logo" style="background:#e42527">ZO</div><div class="p-badge badge-crm">Best Value</div></div>
+      <div class="p-name">Zoho CRM</div>
+      <div class="p-tagline">Maximum features, minimum cost</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">₹</span><span class="p-amount" data-monthly="800" data-annual="600">800</span><span class="p-period">/user/mo</span></div>
+        <div class="p-saving" id="save-zoho" style="opacity:0">Save ₹2,400/user/yr on annual</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot"></span>Free for up to 3 users</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Zia AI assistant</li>
+        <li><span class="pf-dot yes"></span>Sales predictions</li>
+        <li><span class="pf-dot yes"></span>50+ Zoho app integrations</li>
+        <li><span class="pf-dot yes"></span>Journey orchestration</li>
+        <li><span class="pf-dot mid"></span>UI less polished</li>
+      </ul>
+      <div class="p-commission">📊 15% recurring commission</div>
+      <a href="https://zoho.com/crm" target="_blank" class="p-cta">Explore Zoho ↗</a>
+    </div>
+    <div class="p-card" data-tool="freshsales" data-category="crm">
+      <div class="p-card-top"><div class="p-logo" style="background:#1d74f5">FS</div><div class="p-badge badge-crm">Modern</div></div>
+      <div class="p-name">Freshsales</div>
+      <div class="p-tagline">AI-powered, built to scale</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">₹</span><span class="p-amount" data-monthly="749" data-annual="599">749</span><span class="p-period">/user/mo</span></div>
+        <div class="p-saving" id="save-freshsales" style="opacity:0">Save ₹1,800/user/yr on annual</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot mid"></span>21-day trial · No credit card</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Freddy AI scoring</li>
+        <li><span class="pf-dot yes"></span>Built-in phone & chat</li>
+        <li><span class="pf-dot yes"></span>Clean modern UI</li>
+        <li><span class="pf-dot mid"></span>Smaller ecosystem</li>
+        <li><span class="pf-dot no"></span>No permanent free plan</li>
+      </ul>
+      <div class="p-commission">📊 15% recurring commission</div>
+      <a href="https://freshworks.com/crm/sales" target="_blank" class="p-cta">Explore Freshsales ↗</a>
+    </div>
+    <div class="p-card" data-tool="salesforce" data-category="crm">
+      <div class="p-card-top"><div class="p-logo" style="background:#00a1e0">SF</div><div class="p-badge" style="background:rgba(79,172,254,0.12);color:var(--accent5)">Enterprise</div></div>
+      <div class="p-name">Salesforce</div>
+      <div class="p-tagline">The enterprise giant</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="25" data-annual="25">25</span><span class="p-period">/user/mo</span></div>
+        <div class="p-saving" id="save-salesforce" style="opacity:0">—</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot no"></span>No free plan</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Einstein AI</li>
+        <li><span class="pf-dot yes"></span>7,000+ integrations</li>
+        <li><span class="pf-dot yes"></span>Highly customisable</li>
+        <li><span class="pf-dot no"></span>Steep learning curve</li>
+        <li><span class="pf-dot no"></span>Needs dedicated admin</li>
+      </ul>
+      <div class="p-commission" style="color:var(--accent5)">~10% per referral</div>
+      <a href="https://salesforce.com" target="_blank" class="p-cta">Explore Salesforce ↗</a>
+    </div>
+
+    <!-- EMAIL TOOLS -->
+    <div class="p-card" data-tool="mailchimp" data-category="email">
+      <div class="p-card-top"><div class="p-logo" style="background:#ffd814;color:#000">MC</div><div class="p-badge badge-email">Email · Popular</div></div>
+      <div class="p-name">Mailchimp</div>
+      <div class="p-tagline">World's most recognizable email platform</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="13" data-annual="10">13</span><span class="p-period">/mo</span></div>
+        <div class="p-saving" id="save-mailchimp" style="opacity:0">Save 23%</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot yes"></span>Free for 500 contacts</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Beautiful templates</li>
+        <li><span class="pf-dot yes"></span>Advanced segmentation</li>
+        <li><span class="pf-dot yes"></span>Automation workflows</li>
+        <li><span class="pf-dot mid"></span>Limited AI features</li>
+        <li><span class="pf-dot yes"></span>Strong brand recognition</li>
+      </ul>
+      <div class="p-commission">30% recurring</div>
+      <a href="https://mailchimp.com" target="_blank" class="p-cta">Explore Mailchimp ↗</a>
+    </div>
+
+    <div class="p-card" data-tool="activecampaign" data-category="email">
+      <div class="p-card-top"><div class="p-logo" style="background:#ff6b35">AC</div><div class="p-badge badge-email">Email + CRM</div></div>
+      <div class="p-name">ActiveCampaign</div>
+      <div class="p-tagline">Email + CRM + automation powerhouse</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="49" data-annual="129">49</span><span class="p-period">/mo</span></div>
+        <div class="p-saving" id="save-activecampaign" style="opacity:0">Save 62%</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot mid"></span>14-day free trial</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Email + CRM integration</li>
+        <li><span class="pf-dot yes"></span>Advanced automation</li>
+        <li><span class="pf-dot yes"></span>Site tracking & forms</li>
+        <li><span class="pf-dot yes"></span>Strong affiliate program</li>
+        <li><span class="pf-dot mid"></span>Learning curve for beginners</li>
+      </ul>
+      <div class="p-commission">20% recurring</div>
+      <a href="https://activecampaign.com" target="_blank" class="p-cta">Explore ActiveCampaign ↗</a>
+    </div>
+
+    <div class="p-card" data-tool="brevo" data-category="email">
+      <div class="p-card-top"><div class="p-logo" style="background:#0099e5">BR</div><div class="p-badge badge-email">Email · SMS</div></div>
+      <div class="p-name">Brevo</div>
+      <div class="p-tagline">Affordable email + SMS + WhatsApp</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="25" data-annual="19">25</span><span class="p-period">/mo</span></div>
+        <div class="p-saving" id="save-brevo" style="opacity:0">Save 24%</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot yes"></span>Free for 300 emails/mo</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Email + SMS + WhatsApp</li>
+        <li><span class="pf-dot yes"></span>CRM integration</li>
+        <li><span class="pf-dot yes"></span>Automation workflows</li>
+        <li><span class="pf-dot yes"></span>Competitive pricing</li>
+        <li><span class="pf-dot mid"></span>Growing platform</li>
+      </ul>
+      <div class="p-commission">8% recurring</div>
+      <a href="https://brevo.com" target="_blank" class="p-cta">Explore Brevo ↗</a>
+    </div>
+
+    <!-- PROJECT MANAGEMENT TOOLS -->
+    <div class="p-card" data-tool="jira" data-category="project">
+      <div class="p-card-top"><div class="p-logo" style="background:#0052cc">JR</div><div class="p-badge badge-project">Dev Teams</div></div>
+      <div class="p-name">Jira</div>
+      <div class="p-tagline">The developer's project tracker</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="7.91" data-annual="7.91">7.91</span><span class="p-period">/user/mo</span></div>
+        <div class="p-saving" id="save-jira" style="opacity:0">—</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot yes"></span>Free for 10 users</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Powerful issue tracking</li>
+        <li><span class="pf-dot yes"></span>Agile & Scrum support</li>
+        <li><span class="pf-dot yes"></span>Dev tool integrations</li>
+        <li><span class="pf-dot yes"></span>Industry standard</li>
+        <li><span class="pf-dot mid"></span>Complex for non-devs</li>
+      </ul>
+      <div class="p-commission">5% recurring</div>
+      <a href="https://jira.com" target="_blank" class="p-cta">Explore Jira ↗</a>
+    </div>
+
+    <div class="p-card" data-tool="asana" data-category="project">
+      <div class="p-card-top"><div class="p-logo" style="background:#ff1744">AS</div><div class="p-badge badge-project">Teams</div></div>
+      <div class="p-name">Asana</div>
+      <div class="p-tagline">Beautiful project management</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="13.49" data-annual="10.99">13.49</span><span class="p-period">/user/mo</span></div>
+        <div class="p-saving" id="save-asana" style="opacity:0">Save 19%</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot yes"></span>Free for 15 users</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Beautiful interface</li>
+        <li><span class="pf-dot yes"></span>Timeline & board views</li>
+        <li><span class="pf-dot yes"></span>Cross-functional teams</li>
+        <li><span class="pf-dot yes"></span>Strong automation</li>
+        <li><span class="pf-dot yes"></span>Excellent UX</li>
+      </ul>
+      <div class="p-commission">20% recurring</div>
+      <a href="https://asana.com" target="_blank" class="p-cta">Explore Asana ↗</a>
+    </div>
+
+    <div class="p-card featured" data-tool="notion" data-category="project">
+      <div class="p-card-top"><div class="p-logo" style="background:#000">NO</div><div class="p-badge badge-top">🔥 Top Pick</div></div>
+      <div class="p-name">Notion</div>
+      <div class="p-tagline">The all-in-one workspace</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="12" data-annual="10">12</span><span class="p-period">/user/mo</span></div>
+        <div class="p-saving" id="save-notion" style="opacity:0">Save 17%</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot yes"></span>Free unlimited</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>All-in-one workspace</li>
+        <li><span class="pf-dot yes"></span>Databases & wikis</li>
+        <li><span class="pf-dot yes"></span>Highly flexible</li>
+        <li><span class="pf-dot yes"></span>50% first-year commission</li>
+        <li><span class="pf-dot yes"></span>Cult-like following</li>
+      </ul>
+      <div class="p-commission">50% first year + 25% lifetime</div>
+      <a href="https://notion.so" target="_blank" class="p-cta featured-cta">Explore Notion ↗</a>
+    </div>
+
+    <!-- AUTOMATION TOOLS -->
+    <div class="p-card" data-tool="zapier" data-category="automation">
+      <div class="p-card-top"><div class="p-logo" style="background:#e44d26">ZP</div><div class="p-badge badge-auto">Integration</div></div>
+      <div class="p-name">Zapier</div>
+      <div class="p-tagline">Connect any app to any app</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="19.99" data-annual="19.99">19.99</span><span class="p-period">/mo</span></div>
+        <div class="p-saving" id="save-zapier" style="opacity:0">Save 59%</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot yes"></span>Free for 100 tasks/mo</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>5,000+ app integrations</li>
+        <li><span class="pf-dot yes"></span>Easy to use</li>
+        <li><span class="pf-dot yes"></span>Strong community</li>
+        <li><span class="pf-dot mid"></span>Limited data processing</li>
+        <li><span class="pf-dot yes"></span>Industry standard</li>
+      </ul>
+      <div class="p-commission">15% recurring</div>
+      <a href="https://zapier.com" target="_blank" class="p-cta">Explore Zapier ↗</a>
+    </div>
+
+    <div class="p-card" data-tool="make" data-category="automation">
+      <div class="p-card-top"><div class="p-logo" style="background:#ff6b6b">MA</div><div class="p-badge badge-auto">Advanced</div></div>
+      <div class="p-name">Make</div>
+      <div class="p-tagline">Visual automation powerhouse</div>
+      <div class="p-price-wrap">
+        <div class="p-price"><span class="p-currency">$</span><span class="p-amount" data-monthly="9" data-annual="9">9</span><span class="p-period">/mo</span></div>
+        <div class="p-saving" id="save-make" style="opacity:0">—</div>
+      </div>
+      <div class="p-free-line"><span class="p-free-dot yes"></span>Free for 1,000 operations/mo</div>
+      <ul class="p-feats">
+        <li><span class="pf-dot yes"></span>Visual workflow builder</li>
+        <li><span class="pf-dot yes"></span>Advanced data processing</li>
+        <li><span class="pf-dot yes"></span>More powerful than Zapier</li>
+        <li><span class="pf-dot mid"></span>Steeper learning curve</li>
+        <li><span class="pf-dot yes"></span>20% lifetime commission</li>
+      </ul>
+      <div class="p-commission">20% lifetime</div>
+      <a href="https://make.com" target="_blank" class="p-cta">Explore Make ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     NEW SECTION 2 — FEATURE COMPARISON TABLE
+     ═══════════════════════════════════════════ -->
+<section class="comp-wrap" id="compare">
+  <div class="comp-inner">
+    <div class="sec-tag reveal">Feature Deep Dive</div>
+    <h2 class="sec-title reveal">Full Feature Comparison</h2>
+    <p class="sec-sub reveal">Every feature, every plan tier — filter by tier and let the checkmarks tell the real story.</p>
+    <div class="tier-tabs reveal">
+      <button class="tier-tab active" onclick="switchTier('starter',this)">Starter / Free</button>
+      <button class="tier-tab" onclick="switchTier('mid',this)">Mid-tier</button>
+      <button class="tier-tab" onclick="switchTier('pro',this)">Pro / Enterprise</button>
+    </div>
+    <div class="table-scroll reveal">
+      <table class="feat-table">
+        <thead>
+          <tr>
+            <th class="feat-col">Feature</th>
+            <th><div class="th-logo" style="background:#ff7a59">HS</div>HubSpot</th>
+            <th class="th-highlight"><div class="th-logo" style="background:#0d9e51">PD</div>Pipedrive<div class="th-best">🔥 Best</div></th>
+            <th><div class="th-logo" style="background:#e42527">ZO</div>Zoho</th>
+            <th><div class="th-logo" style="background:#1d74f5">FS</div>Freshsales</th>
+            <th><div class="th-logo" style="background:#00a1e0">SF</div>Salesforce</th>
+            <th><div class="th-logo" style="background:#ffd814;color:#000">MC</div>Mailchimp</th>
+            <th><div class="th-logo" style="background:#ff6b35">AC</div>ActiveCampaign</th>
+            <th><div class="th-logo" style="background:#0099e5">BR</div>Brevo</th>
+            <th><div class="th-logo" style="background:#0052cc">JR</div>Jira</th>
+            <th><div class="th-logo" style="background:#ff1744">AS</div>Asana</th>
+            <th><div class="th-logo" style="background:#000">NO</div>Notion</th>
+            <th><div class="th-logo" style="background:#e44d26">ZP</div>Zapier</th>
+            <th><div class="th-logo" style="background:#ff6b6b">MA</div>Make</th>
+          </tr>
+        </thead>
+        <tbody id="featTableBody">
+          <tr class="tier-row tier-starter tier-mid tier-pro"><td class="feat-col feat-category" colspan="14">Core CRM</td></tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Contact Management</td>
+            <td><span class="fc yes">✔</span></td><td class="td-highlight"><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td>
+            <td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc yes">✔</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Deal / Pipeline Tracking</td>
+            <td><span class="fc yes">✔</span></td><td class="td-highlight"><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td>
+            <td><span class="fc no">✘</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc yes">✔</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Free Plan</td>
+            <td><span class="fc yes">✔ Unlimited</span></td><td class="td-highlight"><span class="fc mid">◐ 14-day trial</span></td><td><span class="fc yes">✔ 3 users</span></td><td><span class="fc mid">◐ 21-day trial</span></td><td><span class="fc no">✘ None</span></td>
+            <td><span class="fc yes">✔ 500 contacts</span></td><td><span class="fc mid">◐ 14-day trial</span></td><td><span class="fc yes">✔ 300 emails/mo</span></td><td><span class="fc yes">✔ 10 users</span></td><td><span class="fc yes">✔ 15 users</span></td><td><span class="fc yes">✔ Unlimited</span></td><td><span class="fc yes">✔ 100 tasks/mo</span></td><td><span class="fc yes">✔ 1,000 ops/mo</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Mobile App</td>
+            <td><span class="fc yes">✔</span></td><td class="td-highlight"><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td>
+            <td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro"><td class="feat-col feat-category" colspan="14">AI Capabilities</td></tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">AI Assistant</td>
+            <td><span class="fc ai">Breeze AI</span></td><td class="td-highlight"><span class="fc ai">AI Reports</span></td><td><span class="fc ai">Zia AI</span></td><td><span class="fc ai">Freddy AI</span></td><td><span class="fc ai">Einstein AI</span></td>
+            <td><span class="fc ai">Content AI</span></td><td><span class="fc ai">AI Assistant</span></td><td><span class="fc ai">AI Writer</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc ai">AI Features</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td>
+          </tr>
+          <tr class="tier-row tier-mid tier-pro">
+            <td class="feat-col">Predictive Lead Scoring</td>
+            <td><span class="fc mid">◐ Paid plans</span></td><td class="td-highlight"><span class="fc mid">◐ Premium+</span></td><td><span class="fc yes">✔ Enterprise</span></td><td><span class="fc yes">✔ Pro+</span></td><td><span class="fc yes">✔ Pro Suite</span></td>
+            <td><span class="fc no">✘</span></td><td><span class="fc mid">◐ Premium</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td>
+          </tr>
+          <tr class="tier-row tier-mid tier-pro">
+            <td class="feat-col">AI Email Drafting</td>
+            <td><span class="fc yes">✔</span></td><td class="td-highlight"><span class="fc yes">✔ Premium+</span></td><td><span class="fc mid">◐ Limited</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td>
+            <td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td>
+          </tr>
+          <tr class="tier-row tier-pro">
+            <td class="feat-col">Conversation Intelligence</td>
+            <td><span class="fc yes">✔</span></td><td class="td-highlight"><span class="fc mid">◐ Add-on</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td>
+            <td><span class="fc no">✘</span></td><td><span class="fc mid">◐ Premium</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro"><td class="feat-col feat-category" colspan="14">Automation & Integrations</td></tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Email Automation</td>
+            <td><span class="fc yes">✔ Starter+</span></td><td class="td-highlight"><span class="fc yes">✔ Growth+</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td>
+            <td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc yes">✔</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td><td><span class="fc no">✘</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Integrations</td>
+            <td><span class="fc yes">1,500+</span></td><td class="td-highlight"><span class="fc yes">500+</span></td><td><span class="fc yes">500+</span></td><td><span class="fc mid">200+</span></td><td><span class="fc yes">7,000+</span></td>
+            <td><span class="fc yes">300+</span></td><td><span class="fc yes">800+</span></td><td><span class="fc yes">100+</span></td><td><span class="fc yes">3,000+</span></td><td><span class="fc yes">200+</span></td><td><span class="fc yes">500+</span></td><td><span class="fc yes">5,000+</span></td><td><span class="fc yes">1,000+</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro"><td class="feat-col feat-category" colspan="14">Pricing & Affiliate</td></tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Starting Price</td>
+            <td><span class="fc plain">$45/mo</span></td><td class="td-highlight"><span class="fc best">$19/user</span></td><td><span class="fc best">₹1,300/user</span></td><td><span class="fc best">₹749/user</span></td><td><span class="fc plain">$25/user</span></td>
+            <td><span class="fc plain">$13/mo</span></td><td><span class="fc plain">$29/mo</span></td><td><span class="fc plain">$25/mo</span></td><td><span class="fc plain">$8/user</span></td><td><span class="fc plain">$11/user</span></td><td><span class="fc plain">$8/user</span></td><td><span class="fc plain">$30/mo</span></td><td><span class="fc plain">$9/mo</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Affiliate Commission</td>
+            <td><span class="fc yes">30% recurring</span></td><td class="td-highlight"><span class="fc win">33% recurring 🏆</span></td><td><span class="fc mid">15% recurring</span></td><td><span class="fc mid">15% recurring</span></td><td><span class="fc no">~10%</span></td>
+            <td><span class="fc yes">30% recurring</span></td><td><span class="fc yes">20% recurring</span></td><td><span class="fc mid">8% recurring</span></td><td><span class="fc mid">5% recurring</span></td><td><span class="fc yes">20% recurring</span></td><td><span class="fc win">50% first year 🏆</span></td><td><span class="fc mid">15% recurring</span></td><td><span class="fc yes">20% lifetime</span></td>
+          </tr>
+          <tr class="tier-row tier-starter tier-mid tier-pro">
+            <td class="feat-col">Ease of Use</td>
+            <td><span class="fc plain">⭐⭐⭐⭐⭐</span></td><td class="td-highlight"><span class="fc plain">⭐⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐</span></td>
+            <td><span class="fc plain">⭐⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐⭐</span></td><td><span class="fc plain">⭐⭐⭐⭐</span></td>
+          </tr>
+          <tr class="tier-row tier-pro">
+            <td class="feat-col">Enterprise / Custom Plan</td>
+            <td><span class="fc yes">✔ $1,500/mo</span></td><td class="td-highlight"><span class="fc yes">✔ $89/user</span></td><td><span class="fc yes">✔ ₹3,200/user</span></td><td><span class="fc yes">✔ ₹4,899/user</span></td><td><span class="fc yes">✔ Custom</span></td>
+            <td><span class="fc yes">✔ $299/mo</span></td><td><span class="fc yes">✔ $229/mo</span></td><td><span class="fc yes">✔ $65/mo</span></td><td><span class="fc yes">✔ $43/user</span></td><td><span class="fc yes">✔ $24/user</span></td><td><span class="fc yes">✔ $18/user</span></td><td><span class="fc yes">✔ $599/mo</span></td><td><span class="fc yes">✔ $16/mo</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO USE CASES -->
+<section class="bento-section" id="usecases">
+  <div class="sec-tag reveal">Use Case Guide</div>
+  <h2 class="sec-title reveal">Which Tool for Which Team?</h2>
+  <p class="sec-sub reveal">Real recommendations based on business type, team size, and use case.</p>
+  <div class="bento-grid reveal">
+    <div class="bento-card wide pink">
+      <div class="bento-tag p">Startup Founders</div><div class="bento-icon">🚀</div>
+      <div class="bento-title">Just Starting Out?</div>
+      <p class="bento-body">Start with HubSpot's free CRM + Notion's free workspace + Brevo's free email. You can run an entire business stack at $0/month until you hit growth thresholds.</p>
+      <div class="tool-pills"><span class="tool-pill">HubSpot Free</span><span class="tool-pill">Notion Free</span><span class="tool-pill">Brevo Free</span><span class="tool-pill">Zapier Free</span><span class="tool-pill">Jira Free</span></div>
+    </div>
+    <div class="bento-card teal">
+      <div class="bento-tag t">Best Commissions</div><div class="bento-icon">💰</div>
+      <div class="bento-title">Highest Affiliate Returns</div>
+      <div class="rank-list">
+        <div class="rank-row"><div class="rank-n">1</div><div class="rank-info"><div class="rank-nm">Notion</div><div class="rank-why">50% year 1</div></div><span class="rank-pct p">50%</span></div>
+        <div class="rank-row"><div class="rank-n">2</div><div class="rank-info"><div class="rank-nm">Pipedrive</div><div class="rank-why">33% forever</div></div><span class="rank-pct t">33%</span></div>
+        <div class="rank-row"><div class="rank-n">3</div><div class="rank-info"><div class="rank-nm">HubSpot</div><div class="rank-why">30% recurring</div></div><span class="rank-pct">30%</span></div>
+      </div>
+    </div>
+    <div class="bento-card gold">
+      <div class="bento-tag g">Sales Teams</div><div class="bento-icon">💼</div>
+      <div class="bento-title">Pure Sales Focus</div>
+      <p class="bento-body">Pipedrive's visual pipeline is unbeatable for teams that need to close deals fast.</p>
+      <div class="tool-pills"><span class="tool-pill">Pipedrive</span><span class="tool-pill">HubSpot Sales</span><span class="tool-pill">Freshsales</span></div>
+    </div>
+    <div class="bento-card">
+      <div class="bento-tag">E-Commerce</div><div class="bento-icon">🛒</div>
+      <div class="bento-title">Running an Online Store?</div>
+      <p class="bento-body">Brevo's transactional email + Mailchimp's segmentation + Zapier to glue it to Shopify.</p>
+      <div class="tool-pills"><span class="tool-pill">Brevo</span><span class="tool-pill">Mailchimp</span><span class="tool-pill">Zapier</span></div>
+    </div>
+    <div class="bento-card blue">
+      <div class="bento-tag b">Dev Teams</div><div class="bento-icon">⚙️</div>
+      <div class="bento-title">Engineering & Dev</div>
+      <p class="bento-body">Jira is the industry standard for agile development — pair with Notion for docs.</p>
+      <div class="tool-pills"><span class="tool-pill">Jira</span><span class="tool-pill">Notion</span><span class="tool-pill">Asana</span></div>
+    </div>
+    <div class="bento-card tall">
+      <div class="bento-tag">Automation First</div><div class="bento-icon">🔗</div>
+      <div class="bento-title">Build a Connected Stack</div>
+      <p class="bento-body">Use Make or Zapier as the backbone — connecting your CRM to email, your project manager to Slack, and your forms to everything else.</p>
+      <p class="bento-body" style="margin-top:14px">Make is better for complex data manipulation. Zapier wins on app breadth.</p>
+      <div class="tool-pills" style="margin-top:20px"><span class="tool-pill">Make</span><span class="tool-pill">Zapier</span><span class="tool-pill">HubSpot</span><span class="tool-pill">Notion</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- VERDICT CARDS -->
+<section class="verdict-section" id="verdict">
+  <div class="sec-tag reveal">Final Analysis</div>
+  <h2 class="sec-title reveal">What I'd Actually Recommend</h2>
+  <p class="sec-sub reveal">After testing all 13 tools, here are my honest top picks across different dimensions.</p>
+  <div class="verdict-grid reveal">
+    <div class="v-card p"><div class="v-icon">🏆</div><div class="v-title">Notion</div><div class="v-sub p">Best Commission</div><p class="v-body">50% first-year + 25% lifetime. Cult following means almost any productivity content converts.</p></div>
+    <div class="v-card t"><div class="v-icon">⚡</div><div class="v-title">Pipedrive</div><div class="v-sub t">Best CRM Pick</div><p class="v-body">33% recurring forever is unmatched in the CRM space. Simplest setup, cleanest pipeline.</p></div>
+    <div class="v-card g"><div class="v-icon">🆓</div><div class="v-title">HubSpot</div><div class="v-sub g">Best Conversion</div><p class="v-body">Free tools sell themselves. 30% recurring on a sticky product — hard to beat for compounding.</p></div>
+    <div class="v-card"><div class="v-icon">🔗</div><div class="v-title">Make</div><div class="v-sub">Best Automation</div><p class="v-body">20% lifetime recurring on a product power users never leave. Visual canvas people evangelize.</p></div>
+  </div>
+</section>
+
+<!-- SCRAPY SECTION -->
+<section class="scrapy-section">
+  <div class="sec-tag reveal">Data Collection Method</div>
+  <h2 class="sec-title reveal">How I'd Scale This Research</h2>
+  <p class="sec-sub reveal">My mentor pointed me to Scrapy — a Python framework for web scraping to automate SaaS pricing research.</p>
+  <div class="scrapy-box reveal">
+    <div>
+      <h3 style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:16px">Scrapy for SaaS Research</h3>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:16px;font-weight:300">Scrapy is an open-source Python framework designed to crawl websites and extract structured data. For SaaS pricing comparison work, it could automatically monitor pricing pages, detect plan changes, and alert when commission rates update.</p>
+      <div class="tool-pills" style="margin-top:20px"><span class="tool-pill">Python</span><span class="tool-pill">Scrapy</span><span class="tool-pill">CSS Selectors</span><span class="tool-pill">JSON Output</span></div>
+    </div>
+    <div class="scrapy-code">
+<span class="cm"># scrapy spider for SaaS pricing pages</span>
+<span class="kw">import</span> scrapy
+
+<span class="kw">class</span> <span class="fn">SaasPricingSpider</span>(scrapy.Spider):
+    name = <span class="str">'saas_pricing'</span>
+    start_urls = [
+        <span class="str">'https://pipedrive.com/en/pricing'</span>,
+        <span class="str">'https://notion.so/pricing'</span>,
+        <span class="str">'https://zapier.com/pricing'</span>,
+    ]
+
+    <span class="kw">def</span> <span class="fn">parse</span>(self, response):
+        plans = response.css(<span class="str">'.pricing-plan'</span>)
+        <span class="kw">for</span> plan <span class="kw">in</span> plans:
+            <span class="kw">yield</span> {
+                <span class="str">'tool'</span>: response.url,
+                <span class="str">'plan'</span>: plan.css(<span class="str">'h3::text'</span>).get(),
+                <span class="str">'price'</span>: plan.css(<span class="str">'.price::text'</span>).get(),
+            }
+    </div>
+  </div>
+</section>
+
+<!-- MY TAKE -->
+<section class="mytake-wrap">
+  <div class="mytake-inner">
+    <div class="mytake-text reveal">
+      <div class="sec-tag">Personal Reflection</div>
+      <h2 class="sec-title">My Point of View</h2>
+      <p>Going into this task, I honestly didn't know much about SaaS tools beyond textbook definitions. Spending real time across 13 platforms made everything very real, very fast.</p>
+      <p><strong>The biggest surprise was the affiliate economics.</strong> Notion offering 50% in year one, Pipedrive at 33% recurring forever, and Make at 20% lifetime — these are genuinely significant income streams.</p>
+      <p><strong>The "free plan trap" is real.</strong> HubSpot, Zoho, Asana, Jira, Brevo, Zapier, and Make all have free plans generous enough that teams run on them for months. One growth moment triggers an upgrade — and the recurring commission kicks in.</p>
+      <p><strong>My honest overall take:</strong> Notion (free) + HubSpot CRM (free) + Brevo (free) + Zapier (free) — you can run a full business at $0/month. That's the power of SaaS in 2026.</p>
+    </div>
+    <div class="mytake-box reveal">
+      <div class="box-title">Final Rankings by Affiliate Potential</div>
+      <div class="rank-item2"><div class="ri-num" style="color:var(--accent)">1</div><div><div class="ri-name">Notion</div><div class="ri-why">Productivity · Cult-like retention</div></div><span class="ri-badge" style="background:rgba(232,67,147,0.1);color:var(--accent)">50%</span></div>
+      <div class="rank-item2"><div class="ri-num" style="color:var(--accent3)">2</div><div><div class="ri-name">Pipedrive</div><div class="ri-why">Sales CRM · Highest CRM commission</div></div><span class="ri-badge" style="background:rgba(0,229,195,0.1);color:var(--accent3)">33%</span></div>
+      <div class="rank-item2"><div class="ri-num" style="color:var(--accent4)">3</div><div><div class="ri-name">HubSpot</div><div class="ri-why">All-in-one CRM · Best conversion</div></div><span class="ri-badge" style="background:rgba(255,184,48,0.1);color:var(--accent4)">30%</span></div>
+      <div class="rank-item2"><div class="ri-num">4</div><div><div class="ri-name">Mailchimp</div><div class="ri-why">Email · Huge brand recognition</div></div><span class="ri-badge" style="background:rgba(0,0,0,0.04);color:var(--accent2)">30%</span></div>
+      <div class="rank-item2"><div class="ri-num">5</div><div><div class="ri-name">Make</div><div class="ri-why">Automation · Lifetime commission</div></div><span class="ri-badge" style="background:rgba(0,0,0,0.04);color:var(--accent2)">20%</span></div>
+      <div class="rank-item2"><div class="ri-num">6</div><div><div class="ri-name">ActiveCampaign</div><div class="ri-why">Email + CRM · Power users</div></div><span class="ri-badge" style="background:rgba(0,0,0,0.04);color:var(--accent2)">20%</span></div>
+      <div class="rank-item2"><div class="ri-num">7</div><div><div class="ri-name">Asana</div><div class="ri-why">Project mgmt · Beautiful product</div></div><span class="ri-badge" style="background:rgba(0,0,0,0.04);color:var(--accent2)">20%</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="faq-section" id="faq">
+  <div class="sec-tag reveal">Answers</div>
+  <h2 class="sec-title reveal">Frequently Asked Questions</h2>
+  <p class="sec-sub reveal">Everything you need to know about building your SaaS stack</p>
+
+  <div class="faq-accordion">
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>What's the cheapest way to build a complete SaaS stack?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Start free: HubSpot CRM (free), Brevo (free email), Zapier (free tier), Notion (free). You get unlimited contacts, basic automation, and workspace collaboration. Only upgrade when you hit specific feature limits. Total cost: $0/month until you need advanced features.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How much will a full SaaS stack cost monthly?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Depends on scale. Small teams: $150-300/mo (one tool per category). Growing startups: $500-1,200/mo (pro tiers + multiple integrations). Enterprises: $2,000+/mo. My recommendation balances cost with affiliate earning potential — higher-tier plans often have better commission structures.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Do these tools offer annual discounts?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Most do. HubSpot, Pipedrive, Zapier, and Make typically offer 15-25% savings for annual billing. Notion goes up to 30%. Always ask during sales calls — enterprise deals often include even bigger discounts plus bonus affiliate commission tiers.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Which CRM is best for beginners?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        HubSpot. The free CRM alone is powerful enough for small teams, the UI is intuitive, and the pricing scales gracefully. Pipedrive is second (cleaner pipelines, simpler setup). Avoid Salesforce unless you're enterprise — massive overkill for startups.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Can I use Notion as my primary database instead of a CRM?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Yes, for lightweight workflows. Notion's databases can store contacts, track deals, and manage pipelines. But it lacks native email integration, advanced automation, and mobile apps. Better as a supplement to a CRM, not a replacement for serious sales teams.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Should I use Make or Zapier for automation?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Zapier for breadth (5,000+ app integrations). Make for complexity (visual workflow builder, better data transformation). Zapier has better docs and community. Make is more powerful for heavy lifting. Start with Zapier, graduate to Make as workflows get complex.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How do I prevent vendor lock-in?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Use APIs and automation to bridge tools. Export data regularly (most tools allow CSV exports). Avoid proprietary file formats. Tools like Make and Zapier act as buffers — if one tool breaks, automation catches it. Redundancy beats loyalty.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>What integrations are most important?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        CRM ↔ Email (sync contacts), CRM ↔ Automation (trigger workflows), Automation ↔ Spreadsheets (reporting). These three connections unlock 80% of functionality. Everything else is nice-to-have extras.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>How secure are these tools with sensitive customer data?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        All major tools (HubSpot, Pipedrive, Salesforce, Make, Zapier) are SOC 2 certified and GDPR compliant. They encrypt data in transit and at rest. Check their compliance docs if handling medical/financial data. Enterprise plans offer advanced security features and SSO.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>What's the best email marketing tool for small businesses?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Mailchimp for beginners (beautiful templates, easy to use). ActiveCampaign for growth (CRM integration, advanced automation). Brevo for budget-conscious (affordable SMS + email). All three have free tiers to start testing.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Can I switch tools later if I outgrow one?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Yes, but plan for it. Most tools export data as CSV/JSON. Use automation tools (Zapier/Make) to sync data during transition. Test the new tool alongside the old one for 30 days. The affiliate commissions make switching less painful financially.
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Which tool has the highest affiliate commission?</span>
+        <span class="faq-icon">↓</span>
+      </div>
+      <div class="faq-answer">
+        Notion pays 50% for the first year + 25% lifetime. Make offers 20% lifetime. Pipedrive gives 33% recurring. Focus on tools that fit your audience's needs — high commission doesn't matter if the tool doesn't solve their problems.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD SECTION -->
+<section class="dashboard-section" id="dashboard">
+  <div class="sec-tag reveal">Analytics</div>
+  <h2 class="sec-title reveal">Research Snapshot</h2>
+  <p class="sec-sub reveal">Key metrics across the 13 tools analyzed, showing adoption patterns, commission potential, and pricing distribution.</p>
+  
+  <div class="metrics-grid">
+    <div class="metric-card pink">
+      <div class="metric-label">Total Tools</div>
+      <div class="metric-value pink">13</div>
+      <div class="metric-sub">Across 4 categories</div>
+      <div class="metric-trend trend-flat">Complete dataset</div>
+    </div>
+    <div class="metric-card teal">
+      <div class="metric-label">Max Commission</div>
+      <div class="metric-value teal">50%</div>
+      <div class="metric-sub">Notion first year</div>
+      <div class="metric-trend trend-up">↑ vs industry avg</div>
+    </div>
+    <div class="metric-card gold">
+      <div class="metric-label">Free Tier Adoption</div>
+      <div class="metric-value gold">8/13</div>
+      <div class="metric-sub">62% have free plans</div>
+      <div class="metric-trend trend-up">↑ Lower entry cost</div>
+    </div>
+    <div class="metric-card blue">
+      <div class="metric-label">Avg Starting Price</div>
+      <div class="metric-value blue">$142</div>
+      <div class="metric-sub">Pro tier monthly</div>
+      <div class="metric-trend trend-down">↓ Budget friendly</div>
+    </div>
+  </div>
+
+  <div class="chart-wrap reveal">
+    <div class="chart-header">
+      <h3 class="chart-title">Commission Comparison Across Tools</h3>
+      <div class="chart-legend">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:linear-gradient(180deg,var(--accent2),var(--accent))"></div>
+          <span>Recurring</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:linear-gradient(180deg,var(--accent3),var(--accent5))"></div>
+          <span>One-time</span>
+        </div>
+      </div>
+    </div>
+    <div class="chart-container">
+      <div class="chart-bar" style="height:95%">
+        <div class="chart-tooltip">Notion: 50%</div>
+        <div class="chart-bar-label">Notion</div>
+      </div>
+      <div class="chart-bar alt" style="height:82%">
+        <div class="chart-tooltip">Pipedrive: 33%</div>
+        <div class="chart-bar-label">Pipedrive</div>
+      </div>
+      <div class="chart-bar" style="height:75%">
+        <div class="chart-tooltip">HubSpot: 30%</div>
+        <div class="chart-bar-label">HubSpot</div>
+      </div>
+      <div class="chart-bar alt" style="height:75%">
+        <div class="chart-tooltip">Mailchimp: 30%</div>
+        <div class="chart-bar-label">Mailchimp</div>
+      </div>
+      <div class="chart-bar" style="height:63%">
+        <div class="chart-tooltip">Make: 20%</div>
+        <div class="chart-bar-label">Make</div>
+      </div>
+      <div class="chart-bar alt" style="height:63%">
+        <div class="chart-tooltip">ActiveCampaign: 20%</div>
+        <div class="chart-bar-label">ActiveCamp</div>
+      </div>
+      <div class="chart-bar" style="height:63%">
+        <div class="chart-tooltip">Asana: 20%</div>
+        <div class="chart-bar-label">Asana</div>
+      </div>
+      <div class="chart-bar alt" style="height:50%">
+        <div class="chart-tooltip">Zapier: 15%</div>
+        <div class="chart-bar-label">Zapier</div>
+      </div>
+      <div class="chart-bar" style="height:40%">
+        <div class="chart-tooltip">Salesforce: 10%</div>
+        <div class="chart-bar-label">Salesforce</div>
+      </div>
+      <div class="chart-bar alt" style="height:32%">
+        <div class="chart-tooltip">Zoho: 8%</div>
+        <div class="chart-bar-label">Zoho</div>
+      </div>
+      <div class="chart-bar" style="height:32%">
+        <div class="chart-tooltip">Brevo: 8%</div>
+        <div class="chart-bar-label">Brevo</div>
+      </div>
+      <div class="chart-bar alt" style="height:32%">
+        <div class="chart-tooltip">Freshsales: 8%</div>
+        <div class="chart-bar-label">Freshsales</div>
+      </div>
+      <div class="chart-bar" style="height:25%">
+        <div class="chart-tooltip">Jira: 5%</div>
+        <div class="chart-bar-label">Jira</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-l"><strong>Tanushree</strong> · Full Stack Vibe Coder Intern · Purple Merit<br>SaaS Tools Comparison — 13 Platforms · April 2026</div>
+  <div class="foot-r">
+    <a href="terms.html">Terms &amp; Conditions</a>
+    <a href="privacy.html">Privacy Policy</a>
+    <div class="foot-dot"></div>
+    <span style="font-size:11px;color:var(--muted)">13 tools · 4 categories · 1 research sprint</span>
+  </div>
+</footer>
+<script type="module">
+  import { requireUser, logout } from './assets/auth.js';
+  const session = await requireUser();
+  if (!session) throw new Error('Redirecting');
+  document.getElementById('logoutBtn')?.addEventListener('click', logout);
+</script>
+<script>
+// Custom cursor
+
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx-5+'px';cur.style.top=my-5+'px';});
+(function animRing(){rx+=(mx-rx-16)*.13;ry+=(my-ry-16)*.13;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);})();
+document.querySelectorAll('a,button,.tool-card,.mq-item,.bento-card,.v-card,.p-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.transform='scale(2)';ring.style.transform='scale(1.5)';ring.style.borderColor='var(--accent)'});
+  el.addEventListener('mouseleave',()=>{cur.style.transform='scale(1)';ring.style.transform='scale(1)';ring.style.borderColor='var(--accent2)'});
+});
+
+// Toggle tool card
+function toggleTool(header){
+  const card=header.closest('.tool-card');
+  const id=card.querySelector('[id^="eb-"]').id.split('-')[1];
+  const body=document.getElementById('cb-'+id);
+  const verdict=document.getElementById('cv-'+id);
+  const btn=document.getElementById('eb-'+id);
+  const isOpen=body.classList.contains('open');
+  if(isOpen){body.classList.remove('open');verdict.style.display='none';btn.textContent='+';btn.classList.remove('open');}
+  else{body.classList.add('open');verdict.style.display='flex';btn.textContent='×';btn.classList.add('open');body.querySelectorAll('.bar-fill').forEach(b=>{const w=b.style.width;b.style.width='0';setTimeout(()=>b.style.width=w,50)});}
+}
+
+// Add click handlers to FAQ questions
+document.addEventListener('DOMContentLoaded',()=>{
+  document.querySelectorAll('.faq-question').forEach(q=>{
+    q.addEventListener('click',()=>q.closest('.faq-item').classList.toggle('open'));
+  });
+});
+
+// Filter tools
+function filterTools(tag,btn){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tool-card').forEach(c=>{c.classList.toggle('hidden',tag!=='all'&&!c.dataset.tags.includes(tag));});
+}
+
+// Count-up
+function countUp(el){const target=+el.dataset.count;if(!target)return;let current=0;const step=Math.max(1,Math.ceil(target/60));const timer=setInterval(()=>{current=Math.min(current+step,target);el.textContent=current+(el.dataset.suffix||'');if(current>=target)clearInterval(timer);},16);}
+
+// Scroll reveal
+const revObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// Count up on hero stats
+const countObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('[data-count]').forEach(countUp);countObs.unobserve(e.target)}});},{threshold:.3});
+const heroB=document.querySelector('.hero-bento');
+if(heroB)countObs.observe(heroB);
+
+
+// =============================================
+// PRICING TOGGLE
+// =============================================
+// =============================================
+// PRICING TOGGLE
+// =============================================
+let isAnnual = false;
+
+const PRICING = {
+  hubspot:        { monthly: 835,   annual: 752,   currency: '₹', save: 'Save 10%' },
+  pipedrive:      { monthly: 24,    annual: 14,    currency: '$', save: 'Save 42%' },
+  zoho:           { monthly: 1300,  annual: 800,   currency: '₹', save: 'Save 38%' },
+  freshsales:     { monthly: 749,   annual: 599,   currency: '₹', save: 'Save 20%' },
+  salesforce:     { monthly: 25,    annual: 25,    currency: '$', save: '—' },
+  mailchimp:      { monthly: 13,    annual: 10,    currency: '$', save: 'Save 23%' },
+  activecampaign: { monthly: 15,    annual: 9,     currency: '$', save: 'Save 40%' },
+  brevo:          { monthly: 25,    annual: 22,    currency: '$', save: 'Save 12%' },
+  jira:           { monthly: 8.15,  annual: 7.75,  currency: '$', save: 'Save 5%'  },
+  asana:          { monthly: 13.49, annual: 10.99, currency: '$', save: 'Save 19%' },
+  notion:         { monthly: 12,    annual: 10,    currency: '$', save: 'Save 17%' },
+  zapier:         { monthly: 29.99, annual: 19.99, currency: '$', save: 'Save 33%' },
+  make:           { monthly: 10.59, annual: 9,     currency: '$', save: 'Save 15%' },
+};
+
+function initPricing() {
+  Object.entries(PRICING).forEach(([tool, p]) => {
+    const card = document.querySelector(`.p-card[data-tool="${tool}"]`);
+    if (!card) return;
+    const amountEl = card.querySelector('.p-amount');
+    const currencyEl = card.querySelector('.p-currency');
+    const saveEl = document.getElementById(`save-${tool}`);
+    if (amountEl) {
+      amountEl.setAttribute('data-monthly', p.monthly);
+      amountEl.setAttribute('data-annual', p.annual);
+      amountEl.textContent = p.monthly;
+    }
+    if (currencyEl) currencyEl.textContent = p.currency;
+    if (saveEl) saveEl.textContent = p.save;
+  });
+}
+// Update a single pricing card with live data
+// Update a single pricing card with live data
+function updatePricingCard(toolName, data) {
+  const card = document.querySelector(`.p-card[data-tool="${toolName}"]`);
+  if (!card) return;
+
+  // Find first non-free paid plan
+  const priorityPlans = ['Professional', 'Standard', 'Plus', 'Business', 'Premium', 'Advanced', 'Essentials', 'Starter', 'Core', 'Make Plan'];
+  let plan = null;
+  for (const planName of priorityPlans) {
+    plan = data.find(p => p.plan && p.plan.toLowerCase().includes(planName.toLowerCase()));
+    if (plan) break;
+  }
+  if (!plan) plan = data.find(p => p.monthly && !p.monthly.includes('$0') && p.monthly !== 'Custom');
+  if (!plan) plan = data[0];
+  if (!plan) return;
+
+  const extractNum = str => {
+    if (!str) return null;
+    const m = String(str).match(/[\d,]+\.?\d*/);
+    return m ? parseFloat(m[0].replace(/,/g, '')) : null;
+  };
+
+  const monthly = extractNum(plan.monthly || plan.price);
+  const annual  = extractNum(plan.annual  || plan.price);
+  if (!monthly) return;
+
+  const amountEl = card.querySelector('.p-amount');
+  if (!amountEl) return;
+
+  amountEl.setAttribute('data-monthly', monthly);
+  amountEl.setAttribute('data-annual', annual || monthly);
+  amountEl.textContent = isAnnual ? (annual || monthly) : monthly;
+}
+function switchBilling() {
+  isAnnual = !isAnnual;
+  const btn = document.getElementById('togBtn');
+  const monthLabel = document.getElementById('tog-monthly');
+  const annualLabel = document.getElementById('tog-annual');
+  btn.classList.toggle('on', isAnnual);
+  monthLabel.classList.toggle('active', !isAnnual);
+  annualLabel.classList.toggle('active', isAnnual);
+
+  Object.entries(PRICING).forEach(([tool, p]) => {
+    const card = document.querySelector(`.p-card[data-tool="${tool}"]`);
+    if (!card) return;
+    const amountEl = card.querySelector('.p-amount');
+    const saveEl = document.getElementById(`save-${tool}`);
+    if (amountEl) {
+      const val = isAnnual ? p.annual : p.monthly;
+      const fmt = val >= 1000 ? val.toLocaleString('en-IN') : val;
+      amountEl.classList.remove('flip');
+      void amountEl.offsetWidth;
+      amountEl.classList.add('flip');
+      amountEl.textContent = fmt;
+    }
+    if (saveEl) saveEl.style.opacity = isAnnual ? '1' : '0';
+  });
+}
+
+// =============================================
+// PRICING FILTER
+// =============================================
+function filterPricingCards(category) {
+  // Update active button
+  document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+  event.target.classList.add('active');
+
+  // Filter cards
+  document.querySelectorAll('.p-card').forEach(card => {
+    const cardCategory = card.getAttribute('data-category');
+    if (category === 'all' || cardCategory === category) {
+      card.style.display = 'flex';
+    } else {
+      card.style.display = 'none';
+    }
+  });
+}
+
+// =============================================
+// TIER TABS
+// =============================================
+function switchTier(tier,btn){
+  document.querySelectorAll('.tier-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tier-row').forEach(row=>{
+    row.classList.toggle('hide',!row.classList.contains('tier-'+tier));
+  });
+}
+// Init: show starter tier and load pricing data
+document.addEventListener('DOMContentLoaded', async () => {
+  document.querySelectorAll('.tier-row').forEach(row => {
+    if (!row.classList.contains('tier-starter')) row.classList.add('hide');
+  });
+
+  // Load live pricing data from Scrapy
+  initPricing();
+});
+
+
+</script>
+</body>
+</html>

@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — SaaS Stack 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f3f1f1;--surface:#f8f8f7;--border:#f6f6f6;
+  --text:#111111;--muted:#4a4238;--dim:#7d7467;--accent:#111111;
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8}
+
+/* NAV */
+.top-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 40px;height:60px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--text);text-decoration:none}
+.back-link{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;display:flex;align-items:center;gap:6px;transition:color .2s}
+.back-link:hover{color:var(--text)}
+
+/* PAGE */
+.page{max-width:780px;margin:0 auto;padding:60px 32px 100px}
+
+/* HERO */
+.doc-hero{margin-bottom:52px;padding-bottom:40px;border-bottom:1px solid var(--border)}
+.doc-tag{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.doc-tag::before{content:'';width:24px;height:1px;background:var(--dim)}
+.doc-title{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,56px);font-weight:800;line-height:1.05;letter-spacing:-.025em;color:var(--text);margin-bottom:18px}
+.doc-meta{font-family:'Inter',sans-serif;font-size:14px;color:var(--muted);font-weight:300;display:flex;gap:20px;flex-wrap:wrap}
+.doc-meta span{display:flex;align-items:center;gap:6px}
+
+/* TOC */
+.toc{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px 28px;margin-bottom:48px}
+.toc-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-bottom:16px;color:var(--text)}
+.toc ol{padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.toc li{font-family:'Inter',sans-serif;font-size:13px;color:var(--muted)}
+.toc a{color:var(--muted);text-decoration:none;transition:color .2s}
+.toc a:hover{color:var(--text);text-decoration:underline}
+
+/* SECTIONS */
+.doc-section{margin-bottom:44px;scroll-margin-top:80px}
+.doc-section h2{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--text);margin-bottom:14px;letter-spacing:-.01em;display:flex;align-items:baseline;gap:12px}
+.sec-num{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;color:var(--dim);letter-spacing:.06em;min-width:28px}
+.doc-section p{font-family:'Inter',sans-serif;font-size:15px;color:var(--muted);line-height:1.85;margin-bottom:14px;font-weight:300}
+.doc-section p strong{color:var(--text);font-weight:600}
+.doc-section ul,.doc-section ol{padding-left:22px;display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.doc-section li{font-family:'Inter',sans-serif;font-size:15px;color:var(--muted);line-height:1.7;font-weight:300}
+.doc-section li strong{color:var(--text);font-weight:600}
+.divider{height:1px;background:var(--border);margin:44px 0}
+
+/* HIGHLIGHT BOX */
+.highlight-box{background:var(--surface);border:1px solid var(--border);border-left:3px solid #000;border-radius:0 8px 8px 0;padding:18px 22px;margin:20px 0}
+.highlight-box p{margin-bottom:0!important}
+
+/* FOOTER */
+.doc-footer{margin-top:64px;padding-top:32px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.foot-l{font-family:'Inter',sans-serif;font-size:13px;color:var(--dim);font-weight:300}
+.foot-l strong{color:var(--muted);font-weight:500}
+.foot-r{display:flex;gap:16px}
+.foot-r a{font-family:'Inter',sans-serif;font-size:13px;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
+.foot-r a:hover{color:var(--text)}
+
+@media(max-width:600px){.page{padding:40px 20px 80px}.top-nav{padding:0 20px}}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="index.html" class="brand">SaaS Stack</a>
+  <a href="javascript:history.back()" class="back-link">← Go Back</a>
+</nav>
+
+<div class="page">
+
+  <div class="doc-hero">
+    <div class="doc-tag">Legal Document</div>
+    <h1 class="doc-title">Privacy<br>Policy</h1>
+    <div class="doc-meta">
+      <span>📅 Effective: April 22, 2026</span>
+      <span>🔄 Last Updated: April 22, 2026</span>
+      <span>🌐 SaaS Stack 2026</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#collection">Information We Collect</a></li>
+      <li><a href="#usage">How We Use Your Information</a></li>
+      <li><a href="#storage">Data Storage &amp; Security</a></li>
+      <li><a href="#cookies">Cookies &amp; Tracking</a></li>
+      <li><a href="#sharing">Data Sharing &amp; Third Parties</a></li>
+      <li><a href="#ip">IP Address &amp; Login Logging</a></li>
+      <li><a href="#rights">Your Rights</a></li>
+      <li><a href="#children">Children's Privacy</a></li>
+      <li><a href="#retention">Data Retention</a></li>
+      <li><a href="#changes">Changes to This Policy</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </div>
+
+  <div class="doc-section" id="overview">
+    <h2><span class="sec-num">01.</span> Overview</h2>
+    <p>This Privacy Policy describes how SaaS Stack 2026 ("we", "our", or "us") collects, uses, stores, and protects your personal information when you access or use this website ("the Site").</p>
+    <p>By creating an account or using the Site, you consent to the data practices described in this Policy. If you disagree with any part of this Policy, please do not use the Site.</p>
+    <div class="highlight-box">
+      <p><strong>Summary:</strong> We collect only the information necessary to operate the Site. We do not sell your data. This is an internship research project, not a commercial service.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="collection">
+    <h2><span class="sec-num">02.</span> Information We Collect</h2>
+    <p>We collect information in two ways:</p>
+    <p><strong>Information you provide directly:</strong></p>
+    <ul>
+      <li><strong>Account registration:</strong> Your full name, email address, and password (stored as a hashed value — we never store your plain-text password).</li>
+      <li><strong>Communications:</strong> Any messages or feedback you send through the Site.</li>
+    </ul>
+    <p><strong>Information collected automatically:</strong></p>
+    <ul>
+      <li><strong>IP address:</strong> Recorded at the time of each login for security and fraud prevention purposes.</li>
+      <li><strong>Login timestamps:</strong> Date and time of each sign-in event.</li>
+      <li><strong>Browser &amp; device information:</strong> Browser type, operating system, and screen resolution.</li>
+      <li><strong>Usage data:</strong> Pages visited, time spent on the Site, and navigation patterns.</li>
+      <li><strong>Session data:</strong> Temporary session tokens used to keep you logged in.</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="usage">
+    <h2><span class="sec-num">03.</span> How We Use Your Information</h2>
+    <p>The information we collect is used exclusively to:</p>
+    <ul>
+      <li><strong>Authenticate users:</strong> Verify your identity at login and maintain secure sessions.</li>
+      <li><strong>Administer user accounts:</strong> Create, manage, and delete your account on request.</li>
+      <li><strong>Monitor site security:</strong> Detect unauthorised access attempts, suspicious login activity, and potential abuse.</li>
+      <li><strong>Display the admin dashboard:</strong> Provide the site administrator with aggregated user data, login records, and IP logs for oversight purposes.</li>
+      <li><strong>Improve the Site:</strong> Understand how users navigate the Site to improve content and usability.</li>
+      <li><strong>Communicate with you:</strong> Respond to any enquiries you submit.</li>
+    </ul>
+    <p>We do <strong>not</strong> use your data for advertising, marketing profiling, or sale to third parties.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="storage">
+    <h2><span class="sec-num">04.</span> Data Storage &amp; Security</h2>
+    <p>All user data is stored locally on the server running this project. Specifically:</p>
+    <ul>
+      <li><strong>User accounts</strong> are stored in a JSON file on the local server filesystem.</li>
+      <li><strong>Login records</strong> (including IP addresses and timestamps) are stored in a separate JSON file.</li>
+      <li><strong>Passwords</strong> are hashed using a one-way algorithm before storage — we cannot retrieve your plain-text password.</li>
+      <li><strong>Session tokens</strong> are stored in your browser's sessionStorage and expire when you close the browser tab.</li>
+    </ul>
+    <p>We implement reasonable technical measures to protect your data against unauthorised access. However, as this is a local development project, no system can guarantee absolute security. Use this Site with that context in mind.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="cookies">
+    <h2><span class="sec-num">05.</span> Cookies &amp; Tracking</h2>
+    <p>This Site does not use third-party tracking cookies or advertising cookies. We use:</p>
+    <ul>
+      <li><strong>sessionStorage:</strong> A browser-based storage mechanism (not a cookie) used to hold your authentication token for the duration of your browser session. This is deleted automatically when you close the browser tab.</li>
+      <li><strong>No persistent cookies:</strong> We do not set cookies that persist after your session ends.</li>
+      <li><strong>No analytics trackers:</strong> We do not use Google Analytics, Facebook Pixel, or similar third-party tracking tools.</li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="sharing">
+    <h2><span class="sec-num">06.</span> Data Sharing &amp; Third Parties</h2>
+    <p>We do not sell, rent, trade, or share your personal information with any third parties, except in the following limited circumstances:</p>
+    <ul>
+      <li><strong>Legal requirements:</strong> If required to disclose information by law, regulation, court order, or government authority.</li>
+      <li><strong>Protection of rights:</strong> If we reasonably believe disclosure is necessary to prevent fraud, protect the safety of any person, or enforce our Terms &amp; Conditions.</li>
+    </ul>
+    <p>Third-party websites linked from this Site (such as HubSpot, Pipedrive, Notion, etc.) have their own privacy policies. We are not responsible for their data practices.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="ip">
+    <h2><span class="sec-num">07.</span> IP Address &amp; Login Logging</h2>
+    <p>We explicitly log the following at each login event:</p>
+    <ul>
+      <li>The IP address from which the login originated</li>
+      <li>The email address used</li>
+      <li>The date and time of the login</li>
+    </ul>
+    <p>This data is visible to the site administrator through the Admin Panel. It is used solely for security monitoring — to identify unusual access patterns or potential unauthorised use of accounts.</p>
+    <div class="highlight-box">
+      <p><strong>Transparency:</strong> By creating an account on this Site, you acknowledge and consent to this login logging as described. If you have concerns, please do not create an account.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="rights">
+    <h2><span class="sec-num">08.</span> Your Rights</h2>
+    <p>Subject to applicable law, you have the right to:</p>
+    <ul>
+      <li><strong>Access:</strong> Request a copy of the personal data we hold about you.</li>
+      <li><strong>Correction:</strong> Ask us to correct inaccurate or incomplete information.</li>
+      <li><strong>Deletion:</strong> Request that your account and associated data be deleted.</li>
+      <li><strong>Objection:</strong> Object to any use of your data that you believe is not in your interest.</li>
+    </ul>
+    <p>To exercise any of these rights, please contact the site administrator. Requests will be addressed within a reasonable timeframe.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="children">
+    <h2><span class="sec-num">09.</span> Children's Privacy</h2>
+    <p>This Site is not directed at or intended for use by individuals under the age of 13. We do not knowingly collect personal information from children under 13. If we become aware that a minor has registered without parental consent, we will promptly delete the relevant account and data.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="retention">
+    <h2><span class="sec-num">10.</span> Data Retention</h2>
+    <p>We retain your personal data for as long as your account is active or as needed to fulfil the purposes described in this Policy. Specifically:</p>
+    <ul>
+      <li><strong>Account data</strong> is retained until you request deletion or until the project concludes.</li>
+      <li><strong>Login records</strong> are retained for security purposes for the duration of the project.</li>
+      <li><strong>Session tokens</strong> expire immediately upon closing the browser tab.</li>
+    </ul>
+    <p>As this is an internship project with a defined timeline, all data will be securely deleted upon project completion unless otherwise required by law.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="changes">
+    <h2><span class="sec-num">11.</span> Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. When we do, we will revise the "Last Updated" date at the top of this page. We encourage you to review this Policy periodically. Your continued use of the Site after any changes constitutes your acceptance of the revised Policy.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="doc-section" id="contact">
+    <h2><span class="sec-num">12.</span> Contact</h2>
+    <p>If you have any questions or concerns about this Privacy Policy or our data practices, please return to the main Site or review our <a href="terms.html" style="color:var(--text);font-weight:600;text-underline-offset:3px">Terms &amp; Conditions</a>.</p>
+    <p>This document was prepared as part of a research internship task by Tanushree · Purple Merit · April 2026.</p>
+  </div>
+
+  <div class="doc-footer">
+    <div class="foot-l"><strong>SaaS Stack 2026</strong> · Tanushree · Purple Merit · April 2026</div>
+    <div class="foot-r">
+      <a href="terms.html">Terms &amp; Conditions</a>
+      <a href="index.html">Home</a>
+      <a href="login.html">Sign In</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

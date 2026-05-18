@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms & Conditions — SaaS Stack 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #fbf5e9;
+  --surface: #f8efe1;
+  --border: #decdbd;
+  --text: #111111;
+  --muted: #4a4238;
+  --dim: #7d7467;
+  --accent: #111111;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* ── NAV ── */
+.top-nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  text-decoration: none;
+}
+.back-link {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color .2s;
+}
+.back-link:hover { color: var(--text); }
+
+/* ── PAGE ── */
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 60px 32px 100px;
+}
+
+/* ── HERO ── */
+.doc-hero {
+  margin-bottom: 52px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+}
+.doc-tag {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.doc-tag::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--dim);
+}
+.doc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.025em;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+.doc-meta {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  font-weight: 300;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.doc-meta span { display: flex; align-items: center; gap: 6px; }
+
+/* ── TOC ── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  margin-bottom: 48px;
+}
+.toc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.toc ol {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.toc li {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+.toc a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color .2s;
+}
+.toc a:hover { color: var(--text); text-decoration: underline; }
+
+/* ── SECTIONS ── */
+.doc-section {
+  margin-bottom: 44px;
+  scroll-margin-top: 80px;
+}
+.doc-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+  letter-spacing: -.01em;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+.sec-num {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--dim);
+  letter-spacing: .06em;
+  min-width: 28px;
+}
+.doc-section p {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.85;
+  margin-bottom: 14px;
+  font-weight: 300;
+}
+.doc-section p strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.doc-section ul, .doc-section ol {
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.doc-section li {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.7;
+  font-weight: 300;
+}
+.doc-section li strong { color: var(--text); font-weight: 600; }
+
+.divider {
+  height: 1px;
+  background: var(--border);
+  margin: 44px 0;
+}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid #000;
+  border-radius: 0 8px 8px 0;
+  padding: 18px 22px;
+  margin: 20px 0;
+}
+.highlight-box p {
+  margin-bottom: 0 !important;
+}
+
+/* ── FOOTER ── */
+.doc-footer {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.foot-l {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 300;
+}
+.foot-l strong { color: var(--muted); font-weight: 500; }
+.foot-r {
+  display: flex;
+  gap: 16px;
+}
+.foot-r a {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color .2s;
+}
+.foot-r a:hover { color: var(--text); }
+
+@media (max-width: 600px) {
+  .page { padding: 40px 20px 80px; }
+  .top-nav { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="top-nav">
+  <a href="index.html" class="brand">SaaS Stack</a>
+  <a href="javascript:history.back()" class="back-link">← Go Back</a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="doc-hero">
+    <div class="doc-tag">Legal Document</div>
+    <h1 class="doc-title">Terms &amp;<br>Conditions</h1>
+    <div class="doc-meta">
+      <span>📅 Effective: April 22, 2026</span>
+      <span>🔄 Last Updated: April 22, 2026</span>
+      <span>🌐 SaaS Stack 2026</span>
+    </div>
+  </div>
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#acceptance">Acceptance of Terms</a></li>
+      <li><a href="#description">Description of Service</a></li>
+      <li><a href="#accounts">User Accounts & Registration</a></li>
+      <li><a href="#eligibility">Eligibility</a></li>
+      <li><a href="#use">Acceptable Use</a></li>
+      <li><a href="#ip">Intellectual Property</a></li>
+      <li><a href="#disclaimer">Disclaimers & Warranties</a></li>
+      <li><a href="#liability">Limitation of Liability</a></li>
+      <li><a href="#affiliate">Affiliate & Commission Information</a></li>
+      <li><a href="#termination">Termination</a></li>
+      <li><a href="#changes">Changes to Terms</a></li>
+      <li><a href="#governing">Governing Law</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ol>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div class="doc-section" id="acceptance">
+    <h2><span class="sec-num">01.</span> Acceptance of Terms</h2>
+    <p>By accessing, browsing, or creating an account on the SaaS Stack 2026 website ("the Site"), you acknowledge that you have read, understood, and agree to be legally bound by these Terms &amp; Conditions ("Terms") and our Privacy Policy, which is incorporated herein by reference.</p>
+    <p>If you do not agree to these Terms in their entirety, you are not permitted to access or use this Site. Your continued use of the Site after any modification to these Terms shall constitute your acceptance of the revised Terms.</p>
+    <div class="highlight-box">
+      <p><strong>Important:</strong> These Terms constitute a legally binding agreement between you ("User") and SaaS Stack 2026 ("we", "us", "our"). Please read them carefully before using the Site.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 2 -->
+  <div class="doc-section" id="description">
+    <h2><span class="sec-num">02.</span> Description of Service</h2>
+    <p>SaaS Stack 2026 is an educational research and comparison platform that reviews and analyses leading Software-as-a-Service (SaaS) tools across four categories: Customer Relationship Management (CRM), Email Marketing, Project Management, and Automation.</p>
+    <p>The Site provides:</p>
+    <ul>
+      <li>Independent research and analysis of 13 SaaS platforms</li>
+      <li>Pricing comparisons, feature breakdowns, and affiliate commission data</li>
+      <li>Educational content to help business owners and founders choose appropriate tools</li>
+      <li>User accounts to access and save research content</li>
+      <li>An administrative panel for site management</li>
+    </ul>
+    <p>The information provided is for <strong>general informational and educational purposes only</strong> and does not constitute professional business, legal, or financial advice.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 3 -->
+  <div class="doc-section" id="accounts">
+    <h2><span class="sec-num">03.</span> User Accounts &amp; Registration</h2>
+    <p>To access certain features of the Site, you must register for an account. By registering, you agree to:</p>
+    <ul>
+      <li><strong>Provide accurate information:</strong> Your name, email address, and any other registration details must be truthful, current, and complete.</li>
+      <li><strong>Maintain account security:</strong> You are solely responsible for maintaining the confidentiality of your login credentials and for all activity that occurs under your account.</li>
+      <li><strong>Notify us of unauthorised access:</strong> You must immediately report any known or suspected unauthorised use of your account.</li>
+      <li><strong>One account per person:</strong> Creating multiple accounts for the same individual is prohibited.</li>
+      <li><strong>No account sharing:</strong> Accounts are personal and non-transferable.</li>
+    </ul>
+    <p>We reserve the right to suspend or terminate accounts that violate these Terms or that we reasonably believe have been compromised.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 4 -->
+  <div class="doc-section" id="eligibility">
+    <h2><span class="sec-num">04.</span> Eligibility</h2>
+    <p>By using this Site, you confirm that:</p>
+    <ul>
+      <li>You are at least 13 years of age</li>
+      <li>You have the legal capacity to enter into binding agreements</li>
+      <li>Your use of the Site does not violate any applicable laws or regulations in your jurisdiction</li>
+    </ul>
+    <p>We do not knowingly collect personal information from individuals under the age of 13. If we discover that a minor has provided personal data without parental consent, we will delete that information promptly.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 5 -->
+  <div class="doc-section" id="use">
+    <h2><span class="sec-num">05.</span> Acceptable Use</h2>
+    <p>You agree to use the Site only for lawful purposes and in a manner that does not infringe the rights of others. Specifically, you must not:</p>
+    <ul>
+      <li>Use the Site in any way that violates applicable local, national, or international laws or regulations</li>
+      <li>Attempt to gain unauthorised access to any part of the Site, server, or related systems</li>
+      <li>Use automated tools, bots, scrapers, or scripts to extract data from the Site without our express written permission</li>
+      <li>Transmit any unsolicited or unauthorised advertising, spam, or promotional material</li>
+      <li>Introduce malware, viruses, or other malicious code that could damage or disrupt the Site</li>
+      <li>Impersonate any person or entity, or falsely claim affiliation with any person or entity</li>
+      <li>Attempt to reverse-engineer, decompile, or otherwise tamper with the Site's source code or security measures</li>
+      <li>Use the Site's content to build a competing product or service without written permission</li>
+    </ul>
+    <p>Violation of these provisions may result in immediate account termination and, where applicable, legal action.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 6 -->
+  <div class="doc-section" id="ip">
+    <h2><span class="sec-num">06.</span> Intellectual Property</h2>
+    <p>All content on this Site — including but not limited to text, design, graphics, logos, research data, comparisons, charts, code, and the overall "look and feel" — is the intellectual property of SaaS Stack 2026 and is protected by applicable copyright, trademark, and other intellectual property laws.</p>
+    <p>You are granted a limited, non-exclusive, non-transferable licence to:</p>
+    <ul>
+      <li>Access and view the Site for your own personal, non-commercial use</li>
+      <li>Print or download reasonable extracts for personal reference</li>
+    </ul>
+    <p>You may <strong>not</strong> reproduce, redistribute, publish, sell, license, or otherwise exploit any content from this Site without prior written consent from SaaS Stack 2026.</p>
+    <p>Third-party product names, logos, and trademarks (HubSpot, Salesforce, Notion, Pipedrive, etc.) referenced on this Site remain the property of their respective owners. Their inclusion does not imply any endorsement or affiliation.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 7 -->
+  <div class="doc-section" id="disclaimer">
+    <h2><span class="sec-num">07.</span> Disclaimers &amp; Warranties</h2>
+    <p>The Site and all its content are provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis, without warranties of any kind, express or implied.</p>
+    <p>We expressly disclaim all warranties, including but not limited to:</p>
+    <ul>
+      <li>Implied warranties of merchantability, fitness for a particular purpose, and non-infringement</li>
+      <li>Warranties regarding the accuracy, completeness, timeliness, or reliability of any content</li>
+      <li>Warranties that the Site will be uninterrupted, error-free, or free of viruses or harmful components</li>
+    </ul>
+    <p>SaaS pricing information, commission rates, and feature availability are sourced through independent research and may change without notice. Always verify details directly with the respective SaaS provider before making purchasing decisions.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 8 -->
+  <div class="doc-section" id="liability">
+    <h2><span class="sec-num">08.</span> Limitation of Liability</h2>
+    <p>To the fullest extent permitted by applicable law, SaaS Stack 2026, its creators, contributors, and affiliates shall not be liable for any:</p>
+    <ul>
+      <li>Direct, indirect, incidental, special, consequential, or punitive damages</li>
+      <li>Loss of profits, revenue, data, goodwill, or business opportunities</li>
+      <li>Damages arising from your reliance on information provided on the Site</li>
+      <li>Damages arising from unauthorised access to or alteration of your data</li>
+      <li>Damages resulting from the use or inability to use the Site</li>
+    </ul>
+    <p>This limitation applies regardless of whether the claim is based in contract, tort, strict liability, or any other legal theory, even if we have been advised of the possibility of such damages.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 9 -->
+  <div class="doc-section" id="affiliate">
+    <h2><span class="sec-num">09.</span> Affiliate &amp; Commission Information</h2>
+    <p>This Site includes affiliate commission data for informational and educational purposes as part of an internship research project. Please note:</p>
+    <ul>
+      <li>Commission rates listed are based on publicly available affiliate programme information gathered during April 2026</li>
+      <li>Commission structures may change at any time at the discretion of the respective SaaS companies</li>
+      <li>The Site itself does not participate in affiliate programmes — links to third-party platforms are for reference only</li>
+      <li>We are not responsible for the accuracy of affiliate programme terms as stated by third-party providers</li>
+    </ul>
+    <div class="highlight-box">
+      <p><strong>Disclosure:</strong> This website was created as an internship research task (Purple Merit, April 2026) and does not generate commercial revenue through affiliate referrals.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 10 -->
+  <div class="doc-section" id="termination">
+    <h2><span class="sec-num">10.</span> Termination</h2>
+    <p>We reserve the right to suspend, restrict, or permanently terminate your access to the Site, with or without notice, if we determine in our sole discretion that you have:</p>
+    <ul>
+      <li>Violated any provision of these Terms</li>
+      <li>Engaged in conduct that is harmful to other users, the Site, or third parties</li>
+      <li>Provided false or misleading information during registration</li>
+      <li>Used the Site in any manner that could expose us to legal liability</li>
+    </ul>
+    <p>Upon termination, your right to use the Site ceases immediately. Provisions of these Terms that by their nature should survive termination — including intellectual property rights, disclaimers, and limitations of liability — shall survive.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 11 -->
+  <div class="doc-section" id="changes">
+    <h2><span class="sec-num">11.</span> Changes to Terms</h2>
+    <p>We may revise these Terms at any time by updating this page. When we make material changes, we will update the "Last Updated" date at the top of this document. It is your responsibility to check this page periodically for changes.</p>
+    <p>Your continued use of the Site following the posting of revised Terms constitutes your acceptance of those changes. If you do not agree to the revised Terms, you must discontinue use of the Site.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 12 -->
+  <div class="doc-section" id="governing">
+    <h2><span class="sec-num">12.</span> Governing Law</h2>
+    <p>These Terms are governed by and construed in accordance with the laws of India, without regard to its conflict of law principles. Any disputes arising in connection with these Terms or your use of the Site shall be subject to the exclusive jurisdiction of the competent courts in India.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- SECTION 13 -->
+  <div class="doc-section" id="contact">
+    <h2><span class="sec-num">13.</span> Contact</h2>
+    <p>If you have questions or concerns about these Terms &amp; Conditions, please reach out through the main Site or review our <a href="privacy.html" style="color:var(--text);font-weight:600;text-underline-offset:3px">Privacy Policy</a>.</p>
+    <p>This document was prepared as part of a research internship task by Tanushree · Purple Merit · April 2026.</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <div class="foot-l"><strong>SaaS Stack 2026</strong> · Tanushree · Purple Merit · April 2026</div>
+    <div class="foot-r">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="index.html">Home</a>
+      <a href="login.html">Sign In</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

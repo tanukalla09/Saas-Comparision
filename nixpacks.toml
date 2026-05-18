@@ -1,0 +1,29 @@
+[phases.setup]
+nixPkgs = [
+  "python311",
+  "chromium",
+  "nss",
+  "nspr",
+  "atk",
+  "cups",
+  "libdrm",
+  "dbus",
+  "expat",
+  "libxcb",
+  "libxkbcommon",
+  "mesa",
+  "libxdamage",
+  "pango",
+  "cairo",
+  "alsa-lib"
+]
+
+[phases.install]
+cmds = [
+  "pip install -r requirements.txt",
+  "playwright install chromium",
+  "playwright install-deps chromium"
+]
+
+[start]
+cmd = "python server.py"

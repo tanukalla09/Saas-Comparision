@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel — SaaS Stack 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,800;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #fbf5e9;
+  --surface: #f8efe1;
+  --surface2: #f3e7d7;
+  --surface3: #ede0cd;
+  --border: #decdbd;
+  --border2: #d3c4b1;
+  --text: #111111;
+  --muted: #4a4238;
+  --dim: #7d7467;
+  --accent: #111111;
+  --green: #1a7f37;
+  --green-bg: #d4f4dd;
+  --red: #c0392b;
+  --red-bg: #fde8e8;
+  --blue: #1558a8;
+  --blue-bg: #deeaf9;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+.admin-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+.admin-badge {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  background: #000;
+  color: #fff;
+  border-radius: 100px;
+}
+.header-right { display: flex; align-items: center; gap: 16px; }
+.admin-email {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+}
+.btn-logout {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  background: transparent;
+  padding: 7px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: border-color .2s, color .2s;
+}
+.btn-logout:hover { border-color: var(--red); color: var(--red); }
+
+/* ── LAYOUT ── */
+.page { max-width: 1280px; margin: 0 auto; padding: 36px 32px; }
+
+/* ── STAT CARDS ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+.stat-card {
+  background: var(--surface);
+  padding: 26px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background .2s;
+}
+.stat-card:hover { background: var(--surface2); }
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .3s;
+}
+.stat-card:hover::after { transform: scaleX(1); }
+.stat-card.green::after { background: var(--green); }
+.stat-card.blue::after  { background: var(--blue); }
+.stat-card.red::after   { background: var(--red); }
+
+.stat-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-value.green { color: var(--green); }
+.stat-value.blue  { color: var(--blue); }
+.stat-value.red   { color: var(--red); }
+.stat-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--dim);
+  font-weight: 300;
+}
+
+/* ── SECTION TITLE ── */
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+}
+.sec-sub {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 300;
+  margin-top: 2px;
+}
+.refresh-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .2s;
+}
+.refresh-btn:hover { border-color: #000; color: #000; }
+
+/* ── TABLES ── */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 36px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead tr { background: var(--surface2); }
+th {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  color: var(--muted);
+  padding: 14px 18px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+td {
+  font-family: 'Inter', sans-serif;
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  vertical-align: middle;
+  font-size: 13px;
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafa; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge-active { background: var(--green-bg); color: var(--green); }
+.badge-offline { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+.ip-pill {
+  display: inline-block;
+  background: var(--blue-bg);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin: 2px;
+  font-family: 'Inter', monospace;
+}
+
+.mono {
+  font-family: 'Inter', monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.empty-row td {
+  text-align: center;
+  color: var(--dim);
+  padding: 32px;
+  font-size: 14px;
+}
+
+/* ── LOGIN LOG ── */
+.log-role-admin { color: var(--red); font-weight: 600; }
+.log-role-user  { color: var(--blue); font-weight: 500; }
+
+/* ── LOADING ── */
+.loading {
+  text-align: center;
+  padding: 48px;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+@media (max-width: 900px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .page { padding: 24px 16px; }
+  .admin-header { padding: 0 16px; }
+}
+@media (max-width: 600px) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="header-left">
+    <div class="brand">SaaS Stack</div>
+    <span class="admin-badge">Admin Panel</span>
+  </div>
+  <div class="header-right">
+    <span class="admin-email" id="adminEmail">Loading…</span>
+    <button class="btn-logout" id="logoutBtn">Logout</button>
+  </div>
+</header>
+
+<div class="page">
+
+  <!-- STAT CARDS -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Users</div>
+      <div class="stat-value" id="statTotal">—</div>
+      <div class="stat-sub">Registered accounts</div>
+    </div>
+    <div class="stat-card green">
+      <div class="stat-label">Active Now</div>
+      <div class="stat-value green" id="statActive">—</div>
+      <div class="stat-sub">Live sessions</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">Today's Logins</div>
+      <div class="stat-value blue" id="statToday">—</div>
+      <div class="stat-sub">Since midnight</div>
+    </div>
+    <div class="stat-card red">
+      <div class="stat-label">Total Logins</div>
+      <div class="stat-value red" id="statLogins">—</div>
+      <div class="stat-sub">All time</div>
+    </div>
+  </div>
+
+  <!-- USERS TABLE -->
+  <div class="sec-head">
+    <div>
+      <div class="sec-title">Registered Users</div>
+      <div class="sec-sub">All accounts, their IP addresses and login activity</div>
+    </div>
+    <button class="refresh-btn" id="refreshBtn">↻ Refresh</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Last Login</th>
+          <th>Last IP</th>
+          <th>All IPs Seen</th>
+          <th>Login Count</th>
+          <th>Registered</th>
+        </tr>
+      </thead>
+      <tbody id="usersBody">
+        <tr><td colspan="9" class="loading">Loading users…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LOGIN LOG -->
+  <div class="sec-head">
+    <div>
+      <div class="sec-title">Login History</div>
+      <div class="sec-sub">Last 100 login events across all users</div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>IP Address</th>
+          <th>Date &amp; Time</th>
+        </tr>
+      </thead>
+      <tbody id="logBody">
+        <tr><td colspan="5" class="loading">Loading login history…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<script type="module">
+  import { requireAdmin, logout, fetchAdminUsers, fetchAdminStats } from './assets/auth.js';
+
+  // Guard — redirect if not admin
+  const session = await requireAdmin();
+  if (!session) throw new Error('Not admin');
+
+  document.getElementById('adminEmail').textContent = 'purple123@gmail.com';
+  document.getElementById('logoutBtn').addEventListener('click', logout);
+  document.getElementById('refreshBtn').addEventListener('click', loadData);
+
+  async function loadData() {
+    try {
+      const [stats, users] = await Promise.all([fetchAdminStats(), fetchAdminUsers()]);
+
+      // Stats
+      document.getElementById('statTotal').textContent  = stats.total_users;
+      document.getElementById('statActive').textContent = stats.active_sessions;
+      document.getElementById('statToday').textContent  = stats.today_logins;
+      document.getElementById('statLogins').textContent = stats.total_logins;
+
+      // Users table
+      const ub = document.getElementById('usersBody');
+      if (!users.users.length) {
+        ub.innerHTML = '<tr class="empty-row"><td colspan="9">No users registered yet.</td></tr>';
+      } else {
+        ub.innerHTML = users.users.map((u, i) => `
+          <tr>
+            <td class="mono">${i + 1}</td>
+            <td><strong>${esc(u.name)}</strong></td>
+            <td class="mono">${esc(u.email)}</td>
+            <td>
+              <span class="badge ${u.is_active ? 'badge-active' : 'badge-offline'}">
+                ${u.is_active ? '● Active' : '○ Offline'}
+              </span>
+            </td>
+            <td class="mono">${esc(u.last_login)}</td>
+            <td><span class="ip-pill">${esc(u.last_ip)}</span></td>
+            <td>${(u.all_ips || []).map(ip => `<span class="ip-pill">${esc(ip)}</span>`).join(' ') || '<span style="color:var(--dim)">—</span>'}</td>
+            <td class="mono">${u.login_count}</td>
+            <td class="mono">${esc(u.created_at)}</td>
+          </tr>
+        `).join('');
+      }
+
+      // Login log (newest first)
+      const lb = document.getElementById('logBody');
+      const logins = (users.logins || []).slice().reverse();
+      if (!logins.length) {
+        lb.innerHTML = '<tr class="empty-row"><td colspan="5">No login records yet.</td></tr>';
+      } else {
+        lb.innerHTML = logins.map((l, i) => `
+          <tr>
+            <td class="mono">${i + 1}</td>
+            <td class="mono">${esc(l.email)}</td>
+            <td><span class="log-role-${l.role}">${l.role}</span></td>
+            <td><span class="ip-pill">${esc(l.ip)}</span></td>
+            <td class="mono">${esc(l.time)}</td>
+          </tr>
+        `).join('');
+      }
+
+    } catch (e) {
+      console.error('Failed to load admin data:', e);
+    }
+  }
+
+  function esc(str) {
+    return String(str || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  // Auto-refresh every 30 seconds
+  loadData();
+  setInterval(loadData, 30000);
+</script>
+</body>
+</html>
