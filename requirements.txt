@@ -1,4 +1,2 @@
 scrapy==2.15.2
 scrapy-playwright==0.0.46
-playwright==1.52.0
-twisted==25.5.0
